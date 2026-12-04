@@ -142,6 +142,22 @@ footer a{color:#e2bd78}
  <div><strong>گفتگوهای اخیر</strong><div id="dmInbox" class="muted">پس از ورود، گفتگوها نمایش داده می‌شوند.</div></div>
  <div><strong id="dmTitle">گفتگو را انتخاب کنید</strong><div id="dmMessages" style="max-height:380px;overflow:auto;margin:12px 0;padding:8px;border:1px solid var(--line);border-radius:14px"></div>
  <textarea id="dmComposer" maxlength="4000" placeholder="پیام خصوصی شما…" disabled></textarea><div class="share-row" style="margin:8px 0"><button id="dmSend" type="button" disabled>ارسال پیام</button><button id="dmRecord" type="button" class="outline" disabled>ضبط پیام صوتی</button><button id="dmAudioPick" type="button" class="outline" disabled onclick="document.getElementById('dmAudioFile').click()">انتخاب فایل صوتی</button><button id="dmMediaPick" type="button" class="outline" disabled onclick="document.getElementById('dmMediaFile').click()">ارسال عکس / ویدئو</button></div><input id="dmAudioFile" class="hidden" type="file" accept="audio/*" hidden><input id="dmMediaFile" class="hidden" type="file" accept="image/*,video/mp4,video/webm" hidden>
+ <div id="callPanel" class="notice" style="margin-top:12px">
+  <strong>تماس صوتی و تصویری</strong>
+  <p id="callStatus" aria-live="polite">برای تماس، یک گفتگو را باز کنید.</p>
+  <div class="share-row">
+   <button id="startAudioCall" type="button" class="outline" disabled>تماس صوتی</button>
+   <button id="startVideoCall" type="button" class="outline" disabled>تماس تصویری</button>
+   <button id="acceptCall" type="button" class="love hidden">پذیرفتن تماس</button>
+   <button id="declineCall" type="button" class="outline hidden">رد تماس</button>
+   <button id="hangupCall" type="button" class="outline hidden">پایان تماس</button>
+  </div>
+  <div class="grid" style="margin-top:10px">
+   <div><video id="localCallVideo" class="hidden" autoplay muted playsinline style="width:100%;max-height:150px;border-radius:12px;background:#000"></video><small>نمای دوربین شما</small></div>
+   <div><video id="remoteCallVideo" class="hidden" autoplay playsinline style="width:100%;max-height:220px;border-radius:12px;background:#000"></video><audio id="remoteCallAudio" autoplay playsinline></audio><small>تصویر یا صدای مخاطب</small></div>
+  </div>
+  <small>تماس برای اتصال مستقیم از WebRTC استفاده می‌کند. بعضی شبکه‌ها برای برقراری تماس به سرور TURN نیاز دارند.</small>
+ </div>
  </div></div>
 <div class="notice" style="margin-top:14px">صوت پس از سه بار پخش، دو دقیقه بعد به‌صورت خودکار حذف می‌شود؛ اگر سه بار پخش نشود، پس از ۱۲ ساعت پاک می‌شود. عکس و ویدئو نیز پس از ۱۲ ساعت به‌صورت خودکار حذف می‌شوند. حذف پیام متنی برای همه فقط توسط فرستنده مجاز است.</div>
 <p class="muted">اشتراک مکان فقط با اقدام و اجازهٔ صریح کاربر انجام می‌شود.</p><button class="outline" id="shareLocationBtn" type="button">اشتراک‌گذاری مکان فعلی (اختیاری)</button><p id="locationStatus" class="notice" aria-live="polite">مکان شما بدون درخواست مستقیم ارسال نمی‌شود.</p></section>
@@ -282,7 +298,7 @@ $('refreshPosts').addEventListener('click',showPosts);
 init();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
-<script src="./messenger.js"></script>
+<script src="./messenger.js"></script>\n<script src="./calls.js"></script>
 <script>
 document.querySelectorAll('[data-share]').forEach(button=>button.addEventListener('click',async()=>{
  const url=location.origin+location.pathname;
