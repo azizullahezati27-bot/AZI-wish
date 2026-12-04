@@ -39,12 +39,14 @@ create table if not exists public.comments (
   author_id uuid not null references public.profiles(id) on delete cascade,
   body text not null,
   created_at timestamptz not null default now(),
+  parent_comment_id uuid references public.comments(id) on delete cascade,
   constraint comments_body_length check (char_length(trim(body)) between 1 and 1000)
 );
 
 create index if not exists posts_created_at_idx on public.posts (created_at desc);
 create index if not exists posts_author_id_idx on public.posts (author_id);
 create index if not exists comments_post_created_idx on public.comments (post_id, created_at);
+create index if not exists comments_parent_comment_idx on public.comments (parent_comment_id);
 create index if not exists post_likes_user_idx on public.post_likes (user_id);
 
 create or replace function public.set_updated_at()
@@ -148,6 +150,35 @@ drop policy if exists "Users remove their own likes" on public.post_likes;
 create policy "Users remove their own likes" on public.post_likes
 for delete to authenticated using ((select auth.uid()) = user_id);
 
+-- Replies are restricted to the owner of the post. The trigger also verifies
+-- that the parent comment belongs to the same post.
+create or replace function public.enforce_post_owner_comment_reply()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $reply$
+declare
+  post_owner uuid;
+  parent_post uuid;
+begin
+  if new.parent_comment_id is null then return new; end if;
+  select p.author_id into post_owner from public.posts p where p.id = new.post_id;
+  select c.post_id into parent_post from public.comments c where c.id = new.parent_comment_id;
+  if post_owner is null or post_owner <> (select auth.uid())
+     or parent_post is null or parent_post <> new.post_id then
+    raise exception 'Only the post owner may reply to a comment on this post'
+      using errcode = '42501';
+  end if;
+  return new;
+end;
+$reply$;
+revoke all on function public.enforce_post_owner_comment_reply() from public, anon, authenticated;
+drop trigger if exists comments_enforce_post_owner_reply on public.comments;
+create trigger comments_enforce_post_owner_reply
+before insert on public.comments
+for each row execute function public.enforce_post_owner_comment_reply();
+
 -- Comments are public to read; signed-in authors own their comments.
 drop policy if exists "Comments are visible to everyone" on public.comments;
 create policy "Comments are visible to everyone" on public.comments
@@ -155,7 +186,17 @@ for select using (true);
 
 drop policy if exists "Signed-in users create their own comments" on public.comments;
 create policy "Signed-in users create their own comments" on public.comments
-for insert to authenticated with check ((select auth.uid()) = author_id);
+for insert to authenticated
+with check (
+  (select auth.uid()) = author_id
+  and (
+    parent_comment_id is null
+    or exists (
+      select 1 from public.posts p
+      where p.id = post_id and p.author_id = (select auth.uid())
+    )
+  )
+);
 
 drop policy if exists "Authors delete their own comments" on public.comments;
 create policy "Authors delete their own comments" on public.comments
