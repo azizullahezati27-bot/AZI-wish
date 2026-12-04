@@ -36,6 +36,7 @@ create table if not exists public.post_likes (
 create table if not exists public.comments (
   id uuid primary key default gen_random_uuid(),
   post_id uuid not null references public.posts(id) on delete cascade,
+  parent_comment_id uuid references public.comments(id) on delete cascade,
   author_id uuid not null references public.profiles(id) on delete cascade,
   body text not null,
   created_at timestamptz not null default now(),
@@ -45,6 +46,7 @@ create table if not exists public.comments (
 create index if not exists posts_created_at_idx on public.posts (created_at desc);
 create index if not exists posts_author_id_idx on public.posts (author_id);
 create index if not exists comments_post_created_idx on public.comments (post_id, created_at);
+create index if not exists comments_parent_comment_idx on public.comments (parent_comment_id);
 create index if not exists post_likes_user_idx on public.post_likes (user_id);
 
 create or replace function public.set_updated_at()
@@ -154,8 +156,22 @@ create policy "Comments are visible to everyone" on public.comments
 for select using (true);
 
 drop policy if exists "Signed-in users create their own comments" on public.comments;
-create policy "Signed-in users create their own comments" on public.comments
-for insert to authenticated with check ((select auth.uid()) = author_id);
+drop policy if exists "Users comment on posts; only post owners reply" on public.comments;
+create policy "Users comment on posts; only post owners reply" on public.comments
+for insert to authenticated with check (
+  author_id = (select auth.uid())
+  and (
+    parent_comment_id is null
+    or exists (
+      select 1 from public.comments parent
+      join public.posts p on p.id = parent.post_id
+      where parent.id = comments.parent_comment_id
+        and parent.post_id = comments.post_id
+        and parent.parent_comment_id is null
+        and p.author_id = (select auth.uid())
+    )
+  )
+);
 
 drop policy if exists "Authors delete their own comments" on public.comments;
 create policy "Authors delete their own comments" on public.comments
