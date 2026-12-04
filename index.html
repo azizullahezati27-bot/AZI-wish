@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#075b39">
+<title>AZI-wish</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#fff;
+ color:#222;
+ transition:.3s;
+}
+header{
+ padding:25px 15px;
+ text-align:center;
+ font-size:27px;
+ font-weight:bold;
+ letter-spacing:2px;
+ border-bottom:1px solid #ddd;
+}
+nav{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:25px;
+ padding:20px 10px;
+ border-bottom:1px solid #ddd;
+}
+nav button,.themes button{
+ border:0;
+ background:none;
+ color:inherit;
+ font-size:15px;
+ cursor:pointer;
+}
+main{
+ max-width:650px;
+ margin:35px auto;
+ padding:15px;
+ text-align:center;
+}
+main h2{
+ font-size:20px;
+ font-weight:400;
+ margin:35px 0;
+}
+.themes{
+ display:flex;
+ justify-content:center;
+ gap:22px;
+ margin:30px 0;
+}
+.themes button{
+ padding:10px;
+ border-bottom:2px solid currentColor;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:gray;
+ font-size:12px;
+}
+.gold{background:#fff;color:#ad842d}
+.emerald{background:#075b39;color:#fff}
+.mono{background:#111;color:#fff}
+.emerald header,.mono header{border-color:#555}
+</style>
+</head>
+<body>
+<header>AZI-wish</header>
+
+<nav>
+<button>خانه</button>
+<button>اخبار</button>
+<button>مناظر</button>
+<button>حافظ و مولانا</button>
+<button>ویدئوها</button>
+<button>پیام‌رسان</button>
+<button>تماس تصویری</button>
+<button>پروفایل</button>
+</nav>
+
+<main>
+<div class="themes">
+<button onclick="theme('gold')">طلایی</button>
+<button onclick="theme('emerald')">زمردی</button>
+<button onclick="theme('mono')">سیاه‌وسفید</button>
+</div>
+
+<h2>اخبار</h2>
+<h2>مناظر</h2>
+<h2>حافظ و مولانا</h2>
+<h2>ویدئوها</h2>
+<h2>پیام‌رسان</h2>
+<h2>تماس تصویری</h2>
+</main>
+
+<footer>AZI-wish</footer>
+
+<script>
+function theme(name){
+ document.body.className=name;
+ localStorage.setItem('azi-theme',name);
+}
+theme(localStorage.getItem('azi-theme')||'gold');
+</script>
+</body>
+</html>
