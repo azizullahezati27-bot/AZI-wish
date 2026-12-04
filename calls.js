@@ -69,9 +69,10 @@
   if(callState!=='idle')return;
   const {data:conv,error}=await db.from('direct_conversations').select('user_a,user_b').eq('id',conversationId).maybeSingle();
   if(error||!conv){setStatus('مخاطب تماس پیدا نشد.');return}
-  remoteUserId=conv.user_a===session.user.id?conv.user_b:conv.user_a;
+  const targetUserId=conv.user_a===session.user.id?conv.user_b:conv.user_a;
   try{
    if(!await subscribeToConversation(conversationId))throw new Error('اتصال کانال تماس برقرار نشد.');
+   remoteUserId=targetUserId;
    mediaType=type;localStream=await requestMedia(type);
    if(type==='video'){$('localCallVideo').srcObject=localStream;$('localCallVideo').classList.remove('hidden')}
    makePeer();
