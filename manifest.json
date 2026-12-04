@@ -10,9 +10,8 @@
   "theme_color": "#075b39",
   "lang": "fa",
   "dir": "rtl",
-  "icons": [
-    {
-      file_000000007c348211847f01e8e742e3ed.png
+  "icons": 
+  "src": "file_000000007c348211847f01e8e742e3ed.png",
       "sizes": "any",
       "type": "image/png",
       "purpose": "any"
