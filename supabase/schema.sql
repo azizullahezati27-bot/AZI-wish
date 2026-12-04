@@ -341,7 +341,7 @@ alter table public.direct_message_media add column if not exists fallback_delete
 create index if not exists direct_message_media_fallback_cleanup_idx on public.direct_message_media(fallback_delete_at) where fallback_delete_at is not null;
 alter table public.direct_message_media drop constraint if exists direct_message_media_expiry_rule;
 alter table public.direct_message_media add constraint direct_message_media_expiry_rule check (
- (media_kind='audio' and delete_after is null and fallback_delete_at is not null)
+ (media_kind='audio' and fallback_delete_at is not null)
  or (media_kind in ('image','video') and delete_after is not null and fallback_delete_at is null)
 );
 alter table public.direct_message_media enable row level security;
