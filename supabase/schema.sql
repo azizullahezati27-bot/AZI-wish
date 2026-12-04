@@ -168,3 +168,152 @@ grant insert, update on public.profiles to authenticated;
 grant insert, update, delete on public.posts to authenticated;
 grant insert, delete on public.post_likes to authenticated;
 grant insert, delete on public.comments to authenticated;
+
+
+-- AZi Wish private direct messaging (text-first foundation)
+create table if not exists public.direct_conversations (
+  id uuid primary key default gen_random_uuid(),
+  user_a uuid not null references auth.users(id) on delete cascade,
+  user_b uuid not null references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  constraint direct_conversations_distinct_users check (user_a <> user_b),
+  constraint direct_conversations_ordered_users check (user_a < user_b),
+  constraint direct_conversations_pair_unique unique (user_a,user_b)
+);
+create table if not exists public.direct_messages (
+  id uuid primary key default gen_random_uuid(),
+  conversation_id uuid not null references public.direct_conversations(id) on delete cascade,
+  sender_id uuid not null references auth.users(id) on delete cascade,
+  body text not null check (char_length(trim(body)) between 1 and 4000),
+  created_at timestamptz not null default now(),
+  deleted_for_everyone_at timestamptz
+);
+create table if not exists public.direct_message_hides (
+  message_id uuid not null references public.direct_messages(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  hidden_at timestamptz not null default now(),
+  primary key(message_id,user_id)
+);
+create index if not exists direct_messages_conversation_created_idx
+  on public.direct_messages(conversation_id,created_at desc);
+create index if not exists direct_conversations_user_a_idx on public.direct_conversations(user_a);
+create index if not exists direct_conversations_user_b_idx on public.direct_conversations(user_b);
+
+alter table public.direct_conversations enable row level security;
+alter table public.direct_messages enable row level security;
+alter table public.direct_message_hides enable row level security;
+
+drop policy if exists "Members read their direct conversations" on public.direct_conversations;
+create policy "Members read their direct conversations" on public.direct_conversations
+for select to authenticated using (auth.uid() in (user_a,user_b));
+
+drop policy if exists "Members read visible direct messages" on public.direct_messages;
+create policy "Members read visible direct messages" on public.direct_messages
+for select to authenticated using (
+  exists(select 1 from public.direct_conversations c
+    where c.id=conversation_id and auth.uid() in (c.user_a,c.user_b))
+  and not exists(select 1 from public.direct_message_hides h
+    where h.message_id=id and h.user_id=auth.uid())
+);
+
+drop policy if exists "Members send direct messages as themselves" on public.direct_messages;
+create policy "Members send direct messages as themselves" on public.direct_messages
+for insert to authenticated with check (
+  sender_id=auth.uid()
+  and deleted_for_everyone_at is null
+  and exists(select 1 from public.direct_conversations c
+    where c.id=conversation_id and auth.uid() in (c.user_a,c.user_b))
+);
+
+drop policy if exists "Users read their own message hides" on public.direct_message_hides;
+create policy "Users read their own message hides" on public.direct_message_hides
+for select to authenticated using (user_id=auth.uid());
+
+drop policy if exists "Users hide messages for themselves" on public.direct_message_hides;
+create policy "Users hide messages for themselves" on public.direct_message_hides
+for insert to authenticated with check (
+  user_id=auth.uid()
+  and exists(select 1 from public.direct_messages m
+    join public.direct_conversations c on c.id=m.conversation_id
+    where m.id=message_id and auth.uid() in (c.user_a,c.user_b))
+);
+
+create or replace function public.open_direct_conversation(target_user uuid)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  current_user_id uuid := auth.uid();
+  conversation_id uuid;
+  first_user uuid;
+  second_user uuid;
+begin
+  if current_user_id is null then raise exception 'ابتدا وارد حساب شوید'; end if;
+  if target_user is null or target_user=current_user_id then raise exception 'شناسه مخاطب معتبر نیست'; end if;
+  if not exists(select 1 from public.profiles p where p.id=target_user) then
+    raise exception 'کاربر پیدا نشد';
+  end if;
+  first_user := least(current_user_id,target_user);
+  second_user := greatest(current_user_id,target_user);
+  insert into public.direct_conversations(user_a,user_b)
+    values(first_user,second_user)
+    on conflict(user_a,user_b) do nothing;
+  select id into conversation_id from public.direct_conversations
+    where user_a=first_user and user_b=second_user;
+  return conversation_id;
+end;
+$$;
+
+create or replace function public.hide_direct_message(target_message uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if auth.uid() is null then raise exception 'ابتدا وارد حساب شوید'; end if;
+  if not exists(select 1 from public.direct_messages m
+    join public.direct_conversations c on c.id=m.conversation_id
+    where m.id=target_message and auth.uid() in (c.user_a,c.user_b)) then
+    raise exception 'پیام پیدا نشد';
+  end if;
+  insert into public.direct_message_hides(message_id,user_id)
+    values(target_message,auth.uid()) on conflict do nothing;
+end;
+$$;
+
+create or replace function public.delete_direct_message_for_everyone(target_message uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if auth.uid() is null then raise exception 'ابتدا وارد حساب شوید'; end if;
+  update public.direct_messages
+    set body='این پیام برای همه حذف شد.', deleted_for_everyone_at=now()
+    where id=target_message and sender_id=auth.uid() and deleted_for_everyone_at is null;
+  if not found then raise exception 'فقط فرستنده می‌تواند پیام را برای همه حذف کند یا پیام قبلاً حذف شده است'; end if;
+end;
+$$;
+
+revoke all on function public.open_direct_conversation(uuid) from public;
+revoke all on function public.hide_direct_message(uuid) from public;
+revoke all on function public.delete_direct_message_for_everyone(uuid) from public;
+grant execute on function public.open_direct_conversation(uuid) to authenticated;
+grant execute on function public.hide_direct_message(uuid) to authenticated;
+grant execute on function public.delete_direct_message_for_everyone(uuid) to authenticated;
+grant select on public.direct_conversations,public.direct_messages,public.direct_message_hides to authenticated;
+grant insert on public.direct_messages,public.direct_message_hides to authenticated;
+
+-- Enable Realtime delivery when the standard Supabase publication is present.
+do $$
+begin
+  if exists(select 1 from pg_publication where pubname='supabase_realtime')
+     and not exists(select 1 from pg_publication_tables
+       where pubname='supabase_realtime' and schemaname='public' and tablename='direct_messages') then
+    alter publication supabase_realtime add table public.direct_messages;
+  end if;
+end $$;
