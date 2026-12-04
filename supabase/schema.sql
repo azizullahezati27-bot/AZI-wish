@@ -337,8 +337,8 @@ create table if not exists public.direct_message_media (
 );
 create index if not exists direct_message_media_conversation_idx on public.direct_message_media(conversation_id,created_at desc);
 create index if not exists direct_message_media_cleanup_idx on public.direct_message_media(delete_after) where delete_after is not null;
-create index if not exists direct_message_media_fallback_cleanup_idx on public.direct_message_media(fallback_delete_at) where fallback_delete_at is not null;
 alter table public.direct_message_media add column if not exists fallback_delete_at timestamptz;
+create index if not exists direct_message_media_fallback_cleanup_idx on public.direct_message_media(fallback_delete_at) where fallback_delete_at is not null;
 alter table public.direct_message_media drop constraint if exists direct_message_media_expiry_rule;
 alter table public.direct_message_media add constraint direct_message_media_expiry_rule check (
  (media_kind='audio' and delete_after is null and fallback_delete_at is not null)
