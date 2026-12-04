@@ -141,7 +141,7 @@
  });
  window.addEventListener('azi-auth-ready',()=>{
   const ctx=current();db=ctx.db;session=ctx.session;
-  if(!session){cleanup(false);if(channel&&db){db.removeChannel(channel);channel=null}conversationId=null}
+  if(!session){cleanup(false);if(channel&&db){db.removeChannel(channel);channel=null}conversationId=null;setState('idle')}else{setState('idle');if(conversationId)subscribeToConversation(conversationId)}
  });
  $('startAudioCall')?.addEventListener('click',()=>startCall('audio'));
  $('startVideoCall')?.addEventListener('click',()=>startCall('video'));
