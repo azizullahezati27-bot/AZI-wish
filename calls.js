@@ -137,6 +137,7 @@
   const next=e.detail?.id;
   if(conversationId&&conversationId!==next){await cleanup(true);if(channel){await db.removeChannel(channel);channel=null}}
   conversationId=next||null;
+  setState('idle');
   if(conversationId&&session){await subscribeToConversation(conversationId)}
  });
  window.addEventListener('azi-auth-ready',()=>{
