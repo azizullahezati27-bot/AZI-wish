@@ -27,25 +27,143 @@ input,textarea,select{width:100%;padding:12px;margin:0 0 11px;border:1.5px solid
 <section class="section" id="news"><h2>اخبار و تازه‌ها</h2><div class="grid"><div class="tile">اخبار افغانستان<small>رویدادها و تازه‌ها</small></div><div class="tile">اخبار جهان<small>آگاهی از جهان</small></div></div></section>
 <section class="section" id="nature"><h2>مناظر و طبیعت</h2><div class="grid"><div class="tile">طبیعت افغانستان<small>کوه‌ها و دره‌ها</small></div><div class="tile">زیبایی جهان<small>مناظر زمین</small></div></div></section>
 <section class="section" id="poetry"><h2>شعر و ادبیات</h2><div class="grid"><div class="tile">حافظ شیرازی<small>غزل و اندیشه</small></div><div class="tile">مولانا جلال‌الدین<small>عشق و عرفان</small></div></div></section>
-<section class="section" id="profile"><h2>پروفایل محلی</h2><p><a href="./auth.html">ورود و ثبت‌نام امن آنلاین</a></p><div id="profileView" class="hidden"><div class="profile-head"><div class="avatar" id="profileAvatar">😊</div><div><strong id="profileName"></strong><div class="muted" id="profileBio"></div></div></div><button class="outline" onclick="showEditor()">ویرایش پروفایل</button><button onclick="logout()">خروج از حساب محلی</button></div>
-<div id="profileEditor"><p class="muted">این پروفایل نمایشی فقط روی همین مرورگر ذخیره می‌شود و حساب آنلاین نیست. برای ساخت حساب واقعی از بخش ورود و ثبت‌نام امن استفاده کنید.</p><input id="name" maxlength="40" placeholder="نام نمایشی شما"><div class="form-row"><select id="avatar" aria-label="انتخاب شکلک پروفایل"><option>😊</option><option>🌹</option><option>⭐</option><option>🦋</option><option>🌙</option><option>❤️</option></select></div><textarea id="bio" maxlength="180" placeholder="معرفی کوتاه شما (اختیاری)"></textarea><button class="blue" onclick="saveProfile()">ثبت‌نام / ذخیره پروفایل</button></div>
+<section class="section" id="profile"><h2>پروفایل محلی</h2><p><a id="authLink" href="./auth.html">ورود و ثبت‌نام امن آنلاین</a></p><p id="authHint" class="notice">برای استفاده از امکانات اجتماعی وارد شوید.</p><p id="connectionStatus" class="notice">در حال اتصال…</p><p id="profileStatus" class="notice"></p><div id="profileView" class="hidden"><div class="profile-head"><div class="avatar" id="profileAvatar">😊</div><div><strong id="profileName"></strong><div class="muted" id="profileBio"></div></div></div><button class="outline" id="editProfileBtn" type="button">ویرایش پروفایل</button><button id="logoutOnline" type="button">خروج از حساب آنلاین</button></div>
+<div id="profileEditor"><p class="muted">این پروفایل نمایشی فقط روی همین مرورگر ذخیره می‌شود و حساب آنلاین نیست. برای ساخت حساب واقعی از بخش ورود و ثبت‌نام امن استفاده کنید.</p><input id="name" maxlength="40" placeholder="نام نمایشی شما"><div class="form-row"><select id="avatar" aria-label="انتخاب شکلک پروفایل"><option>😊</option><option>🌹</option><option>⭐</option><option>🦋</option><option>🌙</option><option>❤️</option></select></div><textarea id="bio" maxlength="180" placeholder="معرفی کوتاه شما (اختیاری)"></textarea><button class="blue" id="saveProfileBtn" type="button">ذخیره پروفایل آنلاین</button></div>
 </section>
-<section class="section" id="feed"><h2>انتشار نوشته</h2><p class="notice">نوشته‌ها و پسندها فعلاً فقط در حافظه همین مرورگر ذخیره می‌شوند و برای دیگر کاربران قابل مشاهده نیستند.</p><textarea id="postText" maxlength="2000" placeholder="احساسات و نوشته خود را بنویسید..."></textarea><button class="love" onclick="publishPost()">♥ انتشار نوشته</button><div id="posts"></div></section>
+<section class="section" id="feed"><h2>انتشار نوشته</h2><p class="notice">نوشته‌ها، پسندها و دیدگاه‌ها در پایگاه داده آنلاین ذخیره می‌شوند. برای انتشار و تعامل باید وارد حساب شوید.</p><p id="feedStatus" class="notice">در حال دریافت نوشته‌ها…</p><textarea id="postText" maxlength="2000" placeholder="احساسات و نوشته خود را بنویسید..."></textarea><button class="love" id="publishBtn" type="button">♥ انتشار نوشته</button> <button class="outline" id="refreshPosts" type="button">تازه‌سازی</button><div id="posts"></div></section>
 <section class="section"><h2>پیام‌رسان و تماس</h2><p>پیام خصوصی، گفت‌وگوی گروهی و تماس صوتی/تصویری به سرور و زیرساخت امن نیاز دارند. این بخش هنوز فعال نشده است.</p></section>
 </main>
 <footer>AZI-wish © 2026<br>ساخته شده با عشق برای مردم جهان ❤️<br><a href="./privacy.html">حریم خصوصی</a> | <a href="./terms.html">شرایط استفاده</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
 <script>
-const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
-let profile=read('azi-profile',null);if(profile&&Object.prototype.hasOwnProperty.call(profile,'password')){delete profile.password;localStorage.setItem('azi-profile',JSON.stringify(profile));}
-function renderProfile(){const view=document.getElementById('profileView'),editor=document.getElementById('profileEditor');if(profile){view.classList.remove('hidden');editor.classList.add('hidden');document.getElementById('profileName').textContent=profile.name;document.getElementById('profileBio').textContent=profile.bio||'عضو AZI-wish';document.getElementById('profileAvatar').textContent=profile.avatar}else{view.classList.add('hidden');editor.classList.remove('hidden')}}
-function showEditor(){document.getElementById('name').value=profile?.name||'';document.getElementById('bio').value=profile?.bio||'';document.getElementById('avatar').value=profile?.avatar||'😊';document.getElementById('profileEditor').classList.remove('hidden')}
-function saveProfile(){const name=document.getElementById('name').value.trim(),bio=document.getElementById('bio').value.trim();if(!name){alert('لطفاً نام خود را وارد کنید.');return}profile={name,bio,avatar:document.getElementById('avatar').value};localStorage.setItem('azi-profile',JSON.stringify(profile));renderProfile()}
-function logout(){if(!confirm('از پروفایل محلی خارج می‌شوید؟ نوشته‌های ذخیره‌شده باقی می‌مانند.'))return;profile=null;localStorage.removeItem('azi-profile');renderProfile()}
-function publishPost(){if(!profile){alert('ابتدا پروفایل محلی خود را بسازید.');document.getElementById('profile').scrollIntoView();return}const field=document.getElementById('postText'),content=field.value.trim();if(!content){alert('لطفاً نوشته‌ای وارد کنید.');return}const posts=read('azi-posts',[]);posts.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2),name:profile.name,avatar:profile.avatar,content,date:new Date().toLocaleString('fa-AF'),likes:0});localStorage.setItem('azi-posts',JSON.stringify(posts));field.value='';showPosts()}
-function likePost(id){const posts=read('azi-posts',[]);const post=posts.find(p=>p.id===id);if(post){post.likes=(post.likes||0)+1;localStorage.setItem('azi-posts',JSON.stringify(posts));showPosts()}}
-function commentPost(id){const value=prompt('دیدگاه خود را بنویسید:');if(!value?.trim())return;const posts=read('azi-posts',[]);const post=posts.find(p=>p.id===id);if(post){post.comments=post.comments||[];post.comments.push({name:profile?.name||'مهمان',text:value.trim()});localStorage.setItem('azi-posts',JSON.stringify(posts));showPosts()}}
-function showPosts(){const container=document.getElementById('posts');container.replaceChildren();read('azi-posts',[]).forEach(post=>{const article=document.createElement('article');article.className='post';const heading=document.createElement('strong');heading.textContent=(post.avatar||'😊')+' '+post.name;const paragraph=document.createElement('p');paragraph.textContent=post.content;const date=document.createElement('small');date.textContent=post.date||'';const actions=document.createElement('div');actions.className='post-actions';const like=document.createElement('button');like.className='love';like.textContent='♥ پسند '+(post.likes||0);like.onclick=()=>likePost(post.id);const comment=document.createElement('button');comment.className='outline';comment.textContent='دیدگاه';comment.onclick=()=>commentPost(post.id);actions.append(like,comment);article.append(heading,paragraph,date,actions);(post.comments||[]).forEach(c=>{const line=document.createElement('p');line.className='muted';line.textContent='💬 '+c.name+' : '+c.text;article.append(line)});container.append(article)})}
-renderProfile();showPosts();
-if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+'use strict';
+const $=id=>document.getElementById(id);
+const cfg=window.AZI_SUPABASE_CONFIG;
+let db=null,session=null,profile=null,postsChannel=null;
+const status=(id,msg)=>{const el=$(id);if(el)el.textContent=msg};
+function setAuthUI(){
+ const signed=!!session;
+ $('profileEditor').classList.toggle('hidden',!signed);
+ $('profileView').classList.toggle('hidden',!signed||!profile);
+ $('authHint').textContent=signed?'حساب آنلاین شما متصل است.':'برای ساخت پروفایل و انتشار نوشته، ابتدا وارد حساب آنلاین شوید.';
+ $('authLink').textContent=signed?'حساب شما فعال است':'ورود و ثبت‌نام امن آنلاین';
+ $('authLink').href=signed?'#profile':'./auth.html';
+ $('logoutOnline').classList.toggle('hidden',!signed);
+ $('postText').disabled=!signed;
+ $('publishBtn').disabled=!signed;
+ if(!signed){$('profileView').classList.add('hidden');$('profileEditor').classList.add('hidden')}
+}
+function escapeText(value){return String(value??'')}
+async function loadProfile(){
+ if(!session){profile=null;setAuthUI();return}
+ const {data,error}=await db.from('profiles').select('id,username,display_name,bio,avatar_url').eq('id',session.user.id).maybeSingle();
+ if(error){status('profileStatus','خطا در دریافت پروفایل: '+error.message);return}
+ profile=data;
+ if(profile){
+  $('profileName').textContent=profile.display_name||profile.username;
+  $('profileBio').textContent=profile.bio||'عضو AZI-wish';
+  $('profileAvatar').textContent=profile.avatar_url||'😊';
+  $('name').value=profile.display_name||'';
+  $('bio').value=profile.bio||'';
+  $('avatar').value=profile.avatar_url||'😊';
+  $('profileView').classList.remove('hidden');
+  $('profileEditor').classList.add('hidden');
+ }else{
+  $('profileView').classList.add('hidden');
+  $('profileEditor').classList.remove('hidden');
+  status('profileStatus','پروفایل هنوز آماده نیست؛ نام نمایشی خود را ثبت کنید.');
+ }
+ setAuthUI();
+}
+async function showEditor(){
+ if(!session){location.href='./auth.html';return}
+ $('name').value=profile?.display_name||'';
+ $('bio').value=profile?.bio||'';
+ $('avatar').value=profile?.avatar_url||'😊';
+ $('profileEditor').classList.remove('hidden');
+}
+async function saveProfile(){
+ if(!session){alert('ابتدا وارد حساب آنلاین شوید.');location.href='./auth.html';return}
+ const display_name=$('name').value.trim(),bio=$('bio').value.trim(),avatar_url=$('avatar').value;
+ if(!display_name){alert('لطفاً نام نمایشی را وارد کنید.');return}
+ const {error}=await db.from('profiles').update({display_name,bio,avatar_url}).eq('id',session.user.id);
+ if(error){status('profileStatus','ذخیره پروفایل ناموفق بود: '+error.message);return}
+ status('profileStatus','پروفایل آنلاین ذخیره شد.');
+ await loadProfile();
+}
+async function logout(){
+ const {error}=await db.auth.signOut();
+ if(error){status('profileStatus','خروج ناموفق بود: '+error.message);return}
+}
+async function publishPost(){
+ if(!session){alert('برای انتشار نوشته ابتدا وارد شوید.');location.href='./auth.html';return}
+ const field=$('postText'),body=field.value.trim();
+ if(!body){alert('لطفاً نوشته‌ای وارد کنید.');return}
+ $('publishBtn').disabled=true;
+ const {error}=await db.from('posts').insert({author_id:session.user.id,body});
+ $('publishBtn').disabled=false;
+ if(error){status('feedStatus','انتشار نوشته ناموفق بود: '+error.message);return}
+ field.value='';status('feedStatus','نوشته با موفقیت در فضای آنلاین منتشر شد.');await showPosts();
+}
+async function likePost(postId,alreadyLiked){
+ if(!session){alert('برای پسندیدن نوشته وارد حساب شوید.');return}
+ const result=alreadyLiked
+  ?await db.from('post_likes').delete().eq('post_id',postId).eq('user_id',session.user.id)
+  :await db.from('post_likes').insert({post_id:postId,user_id:session.user.id});
+ if(result.error){status('feedStatus','ثبت پسند ناموفق بود: '+result.error.message);return}
+ await showPosts();
+}
+async function commentPost(postId){
+ if(!session){alert('برای نوشتن دیدگاه وارد حساب شوید.');return}
+ const body=prompt('دیدگاه خود را بنویسید:');
+ if(!body?.trim())return;
+ const {error}=await db.from('comments').insert({post_id:postId,author_id:session.user.id,body:body.trim()});
+ if(error){status('feedStatus','ثبت دیدگاه ناموفق بود: '+error.message);return}
+ await showPosts();
+}
+async function showPosts(){
+ const container=$('posts');container.replaceChildren();
+ if(!db){status('feedStatus','اتصال Supabase تنظیم نشده است.');return}
+ const {data,error}=await db.from('posts')
+  .select('id,body,created_at,author_id,profiles!posts_author_id_fkey(display_name,username,avatar_url),post_likes(user_id),comments(id,body,created_at,profiles!comments_author_id_fkey(display_name,username))')
+  .order('created_at',{ascending:false}).limit(60);
+ if(error){status('feedStatus','دریافت نوشته‌ها ممکن نشود. بررسی کنید SQL schema در Supabase اجرا شده باشد. '+error.message);return}
+ status('feedStatus',data.length?'نمایش نوشته‌های عمومی آنلاین':'هنوز نوشته‌ای منتشر نشده است.');
+ data.forEach(post=>{
+  const article=document.createElement('article');article.className='post';
+  const author=post.profiles||{},heading=document.createElement('strong');
+  heading.textContent=(author.avatar_url||'😊')+' '+(author.display_name||author.username||'عضو AZI-wish');
+  const paragraph=document.createElement('p');paragraph.textContent=post.body;
+  const date=document.createElement('small');date.textContent=new Date(post.created_at).toLocaleString('fa-AF');
+  const actions=document.createElement('div');actions.className='post-actions';
+  const liked=(post.post_likes||[]).some(x=>x.user_id===session?.user?.id);
+  const like=document.createElement('button');like.className='love';like.textContent=(liked?'♥ پسندیده‌اید':'♥ پسند')+' '+(post.post_likes||[]).length;like.onclick=()=>likePost(post.id,liked);
+  const comment=document.createElement('button');comment.className='outline';comment.textContent='نوشتن دیدگاه';comment.onclick=()=>commentPost(post.id);
+  actions.append(like,comment);article.append(heading,paragraph,date,actions);
+  (post.comments||[]).forEach(c=>{const line=document.createElement('p');line.className='muted';line.textContent='💬 '+(c.profiles?.display_name||c.profiles?.username||'عضو')+' : '+c.body;article.append(line)});
+  container.append(article);
+ });
+}
+async function init(){
+ if(!window.supabase||!cfg?.url||!cfg?.anonKey){status('connectionStatus','تنظیمات Supabase پیدا نشد.');setAuthUI();return}
+ db=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+ const {data,error}=await db.auth.getSession();
+ if(error){status('connectionStatus','خطای اتصال حساب: '+error.message);return}
+ session=data.session;
+ status('connectionStatus',session?'اتصال آنلاین برقرار است.':'برای استفاده از امکانات اجتماعی وارد شوید.');
+ setAuthUI();await loadProfile();await showPosts();
+ db.auth.onAuthStateChange((_event,nextSession)=>{
+  session=nextSession;
+  setTimeout(async()=>{setAuthUI();await loadProfile();await showPosts()},0);
+ });
+}
+$('logoutOnline').addEventListener('click',logout);
+$('publishBtn').addEventListener('click',publishPost);
+$('saveProfileBtn').addEventListener('click',saveProfile);
+$('editProfileBtn').addEventListener('click',showEditor);
+$('refreshPosts').addEventListener('click',showPosts);
+init();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
