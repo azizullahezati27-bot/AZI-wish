@@ -217,7 +217,17 @@
    if(channel){await db.removeChannel(channel);channel=null}
    currentId=null;$('dmTitle').textContent='گفتگو را انتخاب کنید';$('dmMessages').replaceChildren();return;
   }
-  await refreshInbox();say('پیام‌رسان خصوصی آماده است. نام کاربری مخاطب را وارد کنید.');
+  await refreshInbox();
+  const requested=new URLSearchParams(location.search).get('conversation');
+  if(requested){
+   const {data:conversation,error}=await db.from('direct_conversations').select('id,user_a,user_b').eq('id',requested).maybeSingle();
+   if(!error&&conversation&&(conversation.user_a===session.user.id||conversation.user_b===session.user.id)){
+    const otherId=conversation.user_a===session.user.id?conversation.user_b:conversation.user_a;
+    const person=await db.from('profiles').select('username,display_name').eq('id',otherId).maybeSingle();
+    await selectConversation(requested,person.data?.display_name||person.data?.username||'گفتگوی خصوصی');
+   }
+  }
+  say('پیام‌رسان خصوصی آماده است. نام کاربری مخاطب را وارد کنید.');
  }
  $('dmStart')?.addEventListener('click',startConversation);
  $('dmSend')?.addEventListener('click',sendMessage);
