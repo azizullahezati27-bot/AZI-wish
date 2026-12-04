@@ -149,18 +149,19 @@
   if(!file)return;
   if(file.size>25*1024*1024){say('حجم فایل نباید بیشتر از ۲۵ مگابایت باشد.');return}
   const mime=file.type||'';
-  const valid=kind==='audio'?mime.startsWith('audio/'):kind==='image'?mime.startsWith('image/'):mime.startsWith('video/');
+  const contentType=mime.split(';')[0].trim().toLowerCase();
+  const valid=kind==='audio'?contentType.startsWith('audio/'):kind==='image'?contentType.startsWith('image/'):contentType.startsWith('video/');
   if(!valid){say('نوع فایل با گزینه انتخاب‌شده مطابقت ندارد.');return}
   const allowed=['audio/webm','audio/ogg','audio/mp4','audio/mpeg','audio/aac','image/jpeg','image/png','image/webp','image/gif','video/mp4','video/webm'];
-  if(!allowed.includes(mime)){say('این قالب فایل پشتیبانی نمی‌شود.');return}
-  const path=currentId+'/'+session.user.id+'/'+makeId()+'.'+extFor(mime);
+  if(!allowed.includes(contentType)){say('این قالب فایل پشتیبانی نمی‌شود.');return}
+  const path=currentId+'/'+session.user.id+'/'+makeId()+'.'+extFor(contentType);
   say('در حال بارگذاری رسانه…');
-  const {error:uploadError}=await db.storage.from(BUCKET).upload(path,file,{contentType:mime,upsert:false});
+  const {error:uploadError}=await db.storage.from(BUCKET).upload(path,file,{contentType,upsert:false});
   if(uploadError){say('بارگذاری ناموفق بود: '+uploadError.message);return}
   const expiry=kind==='audio'?{fallback_delete_at:new Date(Date.now()+12*60*60*1000).toISOString()}:{delete_after:new Date(Date.now()+12*60*60*1000).toISOString()};
   const {error:rowError}=await db.from('direct_message_media').insert({
    conversation_id:currentId,sender_id:session.user.id,media_kind:kind,object_path:path,
-   original_name:(file.name||('AZi-'+kind)).slice(0,180),content_type:mime,byte_size:file.size,...expiry
+   original_name:(file.name||('AZi-'+kind)).slice(0,180),content_type:contentType,byte_size:file.size,...expiry
   });
   if(rowError){await db.storage.from(BUCKET).remove([path]);say('ثبت اطلاعات رسانه ناموفق بود: '+rowError.message);return}
   say(kind==='audio'?'صوت فرستاده شد؛ پس از سه پخش، دو دقیقه بعد برای حذف زمان‌بندی می‌شود.': 'رسانه فرستاده شد؛ زمان انقضای آن ۱۲ ساعت است.');
