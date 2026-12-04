@@ -1,1 +1,51 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>فرهنگ و سرگرمی | AZi Wish</title><link rel="stylesheet" href="./sections.css"></head><body><main class="shell"><header class="top"><div class="brand">AZi<small>W I S H</small></div><a class="back" href="./index.html">خانه</a></header><nav class="section-nav" aria-label="ناوبری اصلی"><a href="./profile.html">پروفایل من</a><a href="./auth.html">حساب کاربری</a><a href="./contacts.html">مخاطبین</a><a href="./index.html">خانه</a><a href="./messages.html">پیام‌رسان</a><a href="./community.html">صفحه مجازی</a><a href="./culture.html">فرهنگ</a><a href="./market.html">بازار</a><a href="./students.html">دانشجویان</a></nav><section class="hero"><div class="kicker">CULTURE & INSPIRATION</div><h1>فرهنگ، هنر و سرگرمی</h1><p class="muted">بخش‌های فرهنگی در صفحه‌های جداگانه؛ برای دسترسی ساده‌تر و محیط خلوت‌تر.</p></section><section class="grid"><a class="tile" href="#wonder"><strong>عالم خیال</strong><small>رویا، ستاره‌ها و نوشته‌های الهام‌بخش</small></a><a class="tile" href="#poetry"><strong>مولانا و حافظ</strong><small>شعر و اندیشه</small></a><a class="tile" href="#family"><strong>مهر خانواده</strong><small>خانواده و پیوندهای انسانی</small></a><a class="tile" href="#joy"><strong>طنز و لبخند</strong><small>لطیفه و سرگرمی</small></a><a class="tile" href="#cinema"><strong>سینما و Netflix</strong><small>معرفی آثار و منابع قانونی</small></a><a class="tile" href="#bollywood"><strong>Bollywood</strong><small>سینمای هند و موسیقی</small></a></section><section class="panel" id="wonder"><h2>عالم خیال</h2><p class="muted">فضایی برای رویاها، نوشته‌های الهام‌بخش و آرامش.</p></section><section class="panel" id="poetry"><h2>مولانا و حافظ</h2><p class="muted">گزیده شعر، شرح غزل و اندیشه‌های ادبی.</p></section><section class="panel" id="family"><h2>مهر خانواده</h2><p class="muted">مادر، پدر، خواهر، برادر، همسر و فرزند.</p></section><section class="panel" id="joy"><h2>آن‌هایی که می‌خندند تا بخندانند</h2><p class="muted">طنز، لطیفه و خاطره‌های شیرین.</p></section><section class="panel" id="cinema"><h2>سینما و Netflix</h2><p class="muted">معرفی فیلم و سریال و پیوند به منابع رسمی تماشا.</p></section><section class="panel" id="bollywood"><h2>Bollywood</h2><p class="muted">سینمای هند، بازیگران، موسیقی و آثار سینمایی.</p></section></main><script src="./language.js"></script></body></html>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff"><title>فرهنگ و سرگرمی | AZi Wish</title>
+<link rel="stylesheet" href="./sections.css">
+<style>
+.poetry-tools{display:grid;grid-template-columns:1fr 170px;gap:10px;margin:16px 0}
+.poetry-tools input,.poetry-tools select{width:100%;min-width:0;padding:12px;border:1px solid var(--line,#ddd);border-radius:12px;background:#fff;color:#222;font:inherit}
+#poetryCollection{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.poetry-card{margin:0;padding:18px;border:1px solid var(--line,#e7dfe4);border-radius:16px;background:rgba(255,255,255,.88)}
+.poetry-card h3{margin:0 0 4px;font-size:17px}
+.poetry-author{display:inline-block;color:#a34b68;margin-bottom:10px}
+.poetry-verse{white-space:pre-line;line-height:2.2;margin:0;color:#302830}
+.poetry-count{font-size:12px;color:#777}
+@media(max-width:520px){.poetry-tools{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand">AZi<small>W I S H</small></div><a class="back" href="./index.html">خانه</a></header>
+<nav class="section-nav" aria-label="ناوبری اصلی">
+<a href="./profile.html">پروفایل من</a><a href="./auth.html">حساب کاربری</a><a href="./contacts.html">مخاطبین</a><a href="./index.html">خانه</a><a href="./messages.html">پیام‌رسان</a><a href="./community.html">صفحه مجازی</a><a href="./culture.html">فرهنگ</a><a href="./market.html">بازار</a><a href="./students.html">دانشجویان</a>
+</nav>
+<section class="hero"><div class="kicker">CULTURE & INSPIRATION</div><h1>فرهنگ، هنر و سرگرمی</h1><p class="muted">جایی برای شعر، اندیشه، خانواده و هنر.</p></section>
+<section class="grid">
+<a class="tile" href="#wonder"><strong>عالم خیال</strong><small>رویا، ستاره‌ها و نوشته‌های الهام‌بخش</small></a>
+<a class="tile" href="#poetry"><strong>مولانا و حافظ</strong><small>مجموعه شعر با جست‌وجو و دسته‌بندی</small></a>
+<a class="tile" href="#family"><strong>مهر خانواده</strong><small>خانواده و پیوندهای انسانی</small></a>
+<a class="tile" href="#joy"><strong>طنز و لبخند</strong><small>لطیفه و سرگرمی</small></a>
+<a class="tile" href="#cinema"><strong>سینما و Netflix</strong><small>معرفی آثار و منابع قانونی</small></a>
+<a class="tile" href="#bollywood"><strong>Bollywood</strong><small>سینمای هند و موسیقی</small></a>
+</section>
+<section class="panel" id="wonder"><h2>عالم خیال</h2><p class="muted">فضایی برای رویاها، نوشته‌های الهام‌بخش و آرامش.</p></section>
+<section class="panel" id="poetry">
+<h2>گنجینه شعر فارسی</h2>
+<p class="muted">گزیده‌هایی از آثار کلاسیک مولانا و حافظ. این مجموعه در نسخه‌های بعدی قابل گسترش است.</p>
+<div class="poetry-tools">
+<input id="poetrySearch" type="search" placeholder="جست‌وجوی شعر، عنوان یا واژه…" aria-label="جست‌وجوی شعر">
+<select id="poetFilter" aria-label="انتخاب شاعر"><option value="همه">همه شاعران</option><option value="مولانا">حضرت مولانا</option><option value="حافظ">حافظ</option></select>
+</div>
+<p id="poetryCount" class="poetry-count" aria-live="polite"></p>
+<div id="poetryCollection" aria-live="polite"></div>
+</section>
+<section class="panel" id="family"><h2>مهر خانواده</h2><p class="muted">مادر، پدر، خواهر، برادر، همسر و فرزند.</p></section>
+<section class="panel" id="joy"><h2>آن‌هایی که می‌خندند تا بخندانند</h2><p class="muted">طنز، لطیفه و خاطره‌های شیرین.</p></section>
+<section class="panel" id="cinema"><h2>سینما و Netflix</h2><p class="muted">معرفی فیلم و سریال و پیوند به منابع رسمی تماشا.</p></section>
+<section class="panel" id="bollywood"><h2>Bollywood</h2><p class="muted">سینمای هند، بازیگران، موسیقی و آثار سینمایی.</p></section>
+</main>
+<script src="./poetry.js"></script><script src="./language.js"></script>
+</body></html>
