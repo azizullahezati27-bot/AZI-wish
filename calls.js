@@ -1,7 +1,7 @@
 (() => {
  'use strict';
  const $=id=>document.getElementById(id);
- let db=null,session=null,conversationId=null,peer=null,localStream=null;
+ let db=null,session=null,conversationId=null,callConversationId=null,peer=null,localStream=null;
  const channels=new Map();
  let remoteUserId=null,mediaType=null,callState='idle',incomingOffer=null,queuedIce=[];
  const setStatus=s=>{if($('callStatus'))$('callStatus').textContent=s};
@@ -34,9 +34,9 @@
   });
  }
  async function signal(event,payload){
-  const activeChannel=channels.get(conversationId);
+  const activeChannel=channels.get(callConversationId);
   if(!activeChannel)throw new Error('کانال تماس فعال نیست');
-  const result=await activeChannel.send({type:'broadcast',event,payload:{...payload,from:session.user.id,conversation_id:conversationId}});
+  const result=await activeChannel.send({type:'broadcast',event,payload:{...payload,from:session.user.id,conversation_id:callConversationId}});
   if(result!=='ok')throw new Error('ارسال اطلاعات تماس ناموفق بود: '+result);
  }
  function makePeer(){
@@ -72,7 +72,8 @@
   if(error||!conv){setStatus('مخاطب تماس پیدا نشد.');return}
   const targetUserId=conv.user_a===session.user.id?conv.user_b:conv.user_a;
   try{
-   if(!await subscribeToConversation(conversationId))throw new Error('اتصال کانال تماس برقرار نشد.');
+   callConversationId=conversationId;
+   if(!await subscribeToConversation(callConversationId))throw new Error('اتصال کانال تماس برقرار نشد.');
    remoteUserId=targetUserId;
    mediaType=type;localStream=await requestMedia(type);
    if(type==='video'){$('localCallVideo').srcObject=localStream;$('localCallVideo').classList.remove('hidden')}
@@ -86,7 +87,7 @@
   if(!p||p.from===session?.user?.id||p.to!==session?.user?.id)return;
   if(!p.conversation_id||!channels.has(p.conversation_id))return;
   if(callState!=='idle'){try{await signal('call_busy',{to:p.from})}catch{};return}
-  conversationId=p.conversation_id;
+  callConversationId=p.conversation_id;
   incomingOffer=p;remoteUserId=p.from;mediaType=p.type==='video'?'video':'audio';
   const {data}=await db.from('profiles').select('display_name,username').eq('id',p.from).maybeSingle();
   const name=data?.display_name||data?.username||'مخاطب';
@@ -126,13 +127,13 @@
   await cleanup(false);setStatus('تماس رد شد.');
  }
  async function cleanup(notify=false){
-  if(notify&&remoteUserId&&channels.has(conversationId))try{await signal('call_end',{to:remoteUserId})}catch{}
+  if(notify&&remoteUserId&&channels.has(callConversationId))try{await signal('call_end',{to:remoteUserId})}catch{}
   if(peer){peer.ontrack=null;peer.onicecandidate=null;peer.close();peer=null}
   if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
   $('localCallVideo').srcObject=null;$('localCallVideo').classList.add('hidden');
   $('remoteCallVideo').srcObject=null;$('remoteCallVideo').classList.add('hidden');
   $('remoteCallAudio').srcObject=null;
-  incomingOffer=null;remoteUserId=null;mediaType=null;pendingCandidates.length=0;
+  incomingOffer=null;remoteUserId=null;mediaType=null;callConversationId=null;pendingCandidates.length=0;
   setState('idle');
  }
  async function hangup(){await cleanup(true);setStatus('تماس پایان یافت.')}
