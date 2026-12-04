@@ -88,6 +88,23 @@ footer{color:#9eacbc}
 <button id="submitBtn" type="submit">ورود</button>
 </form>
 <button id="resetBtn" type="button" class="secondary">فراموشی رمز عبور</button>
+
+<section class="magazine-page" id="phoneAuth">
+ <p class="page-kicker">MOBILE ACCOUNT</p>
+ <h2>ورود با شماره موبایل</h2>
+ <p class="muted">بدون ایمیل؛ کد یک‌بارمصرف به شماره شما فرستاده می‌شود.</p>
+ <div class="tabs"><button id="phoneLoginTab" type="button">ورود با موبایل</button><button id="phoneSignupTab" type="button" class="secondary">ثبت‌نام با موبایل</button></div>
+ <label for="phone">شماره موبایل با پیش‌شماره کشور</label>
+ <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+937XXXXXXXX" dir="ltr" maxlength="16">
+ <button id="sendPhoneOtp" type="button">ارسال کد تأیید پیامکی</button>
+ <div id="otpArea" class="hidden" style="margin-top:14px">
+  <label for="phoneOtp">کد شش‌رقمی پیامک</label>
+  <input id="phoneOtp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="123456" dir="ltr" maxlength="6">
+  <button id="verifyPhoneOtp" type="button">تأیید کد و ورود</button>
+  <button id="resendPhoneOtp" type="button" class="secondary">ارسال دوباره کد</button>
+ </div>
+ <p class="notice">شماره را با علامت + و کد کشور وارد کنید؛ برای افغانستان نمونهٔ قالب: +93…</p>
+</section>
 <div id="status" class="notice" role="status" aria-live="polite">در حال بررسی تنظیمات اتصال…</div>
 <a class="link" href="./index.html">بازگشت به خانه</a>
 <button id="logoutBtn" type="button" class="secondary hidden">خروج از حساب</button>
@@ -144,5 +161,46 @@ const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location
 message(error?error.message:'اگر این ایمیل ثبت شده باشد، پیوند بازیابی برای آن فرستاده می‌شود.','success');
 });
 $('logoutBtn').addEventListener('click',async()=>{if(!client)return;const {error}=await client.auth.signOut();message(error?error.message:'از حساب خارج شدید.','success');$('logoutBtn').classList.add('hidden')});
+
+let phoneMode='login',pendingPhone='';
+function setPhoneMode(next){
+ phoneMode=next;
+ $('phoneLoginTab').className=next==='login'?'':'secondary';
+ $('phoneSignupTab').className=next==='signup'?'':'secondary';
+ $('sendPhoneOtp').textContent=next==='login'?'ارسال کد ورود':'ارسال کد ثبت‌نام';
+}
+async function sendPhoneCode(){
+ if(!client){message('اتصال Supabase هنوز تنظیم نشده است.','error');return}
+ const phone=$('phone').value.trim();
+ if(!/^\\+[1-9]\\d{7,14}$/.test(phone)){message('شماره را با پیش‌شماره کشور وارد کنید؛ مانند +937XXXXXXXX.','error');return}
+ $('sendPhoneOtp').disabled=true;
+ try{
+  const {error}=await client.auth.signInWithOtp({phone,options:{shouldCreateUser:phoneMode==='signup'}});
+  if(error)throw error;
+  pendingPhone=phone;
+  $('otpArea').classList.remove('hidden');
+  message('کد تأیید به شماره '+phone+' درخواست شد. کد پیامک را وارد کنید.','success');
+ }catch(err){message(err.message||'ارسال کد انجام نشد.','error')}
+ finally{$('sendPhoneOtp').disabled=false}
+}
+async function verifyPhoneCode(){
+ if(!client||!pendingPhone){message('ابتدا شماره موبایل را ثبت و کد را درخواست کنید.','error');return}
+ const token=$('phoneOtp').value.trim();
+ if(!/^\\d{6}$/.test(token)){message('کد تأیید باید شش رقم باشد.','error');return}
+ $('verifyPhoneOtp').disabled=true;
+ try{
+  const {data,error}=await client.auth.verifyOtp({phone:pendingPhone,token,type:'sms'});
+  if(error)throw error;
+  message('شماره تأیید شد و ورود موفق بود.','success');
+  if(data.session)$('logoutBtn').classList.remove('hidden');
+ }catch(err){message(err.message||'کد تأیید معتبر نیست یا منقضی شده است.','error')}
+ finally{$('verifyPhoneOtp').disabled=false}
+}
+$('phoneLoginTab').addEventListener('click',()=>setPhoneMode('login'));
+$('phoneSignupTab').addEventListener('click',()=>setPhoneMode('signup'));
+$('sendPhoneOtp').addEventListener('click',sendPhoneCode);
+$('verifyPhoneOtp').addEventListener('click',verifyPhoneCode);
+$('resendPhoneOtp').addEventListener('click',sendPhoneCode);
+
 })();
 </script></body></html>
