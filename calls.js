@@ -10,8 +10,8 @@
   $('acceptCall').classList.toggle('hidden',!incoming);
   $('declineCall').classList.toggle('hidden',!incoming);
   $('hangupCall').classList.toggle('hidden',!active);
-  $('startAudioCall').disabled=s!=='idle';
-  $('startVideoCall').disabled=s!=='idle';
+  $('startAudioCall').disabled=s!=='idle'||!conversationId||!session;
+  $('startVideoCall').disabled=s!=='idle'||!conversationId||!session;
  };
  const current=()=>window.AZI_GET_ACTIVE_CONVERSATION?.()||{};
  async function subscribeToConversation(id){
@@ -35,7 +35,7 @@
  }
  async function signal(event,payload){
   if(!channel)throw new Error('کانال تماس فعال نیست');
-  const result=await channel.send({type:'broadcast',event,payload:{...payload,from:session.user.id}});
+  const result=await channel.send({type:'broadcast',event,payload:{...payload,from:session.user.id,conversation_id:conversationId}});
   if(result!=='ok')throw new Error('ارسال اطلاعات تماس ناموفق بود: '+result);
  }
  function makePeer(){
@@ -82,7 +82,7 @@
  }
  async function receiveOffer(p){
   if(!p||p.from===session?.user?.id||p.to!==session?.user?.id)return;
-  if(conversationId!==p.conversation_id)return;
+  if(p.conversation_id&&conversationId!==p.conversation_id)return;
   if(callState!=='idle'){try{await signal('call_busy',{to:p.from})}catch{};return}
   incomingOffer=p;remoteUserId=p.from;mediaType=p.type==='video'?'video':'audio';
   const {data}=await db.from('profiles').select('display_name,username').eq('id',p.from).maybeSingle();
