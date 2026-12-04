@@ -1,119 +1,156 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#075b39">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="AZI-wish">
+<meta name="description" content="AZI-wish - شبکه اجتماعی همدلی و دوستی">
 <title>AZI-wish</title>
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" href="./logo.png">
-<link rel="apple-touch-icon" href="./logo.png">
-
+<link rel="icon" type="image/png" href="./file_000000007c348211847f01e8e742e3ed.png">
 <style>
+:root{
+ --bg:#071b14;--panel:#10291f;--text:#f5f5f0;
+ --accent:#d6ad55;--muted:#a9b9ae;--line:#294638
+}
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#fff;
- color:#222;
- transition:.3s;
-}
-header{
- padding:25px 15px;
- text-align:center;
- font-size:27px;
- font-weight:bold;
- letter-spacing:2px;
- border-bottom:1px solid #ddd;
-}
-nav{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:25px;
- padding:20px 10px;
- border-bottom:1px solid #ddd;
-}
-nav button,.themes button{
- border:0;
- background:none;
- color:inherit;
- font-size:15px;
- cursor:pointer;
-}
-main{
- max-width:650px;
- margin:35px auto;
- padding:15px;
- text-align:center;
-}
-main h2{
- font-size:20px;
- font-weight:400;
- margin:35px 0;
-}
-.themes{
- display:flex;
- justify-content:center;
- gap:22px;
- margin:30px 0;
-}
-.themes button{
- padding:10px;
- border-bottom:2px solid currentColor;
-}
-footer{
- text-align:center;
- padding:25px;
- color:gray;
- font-size:12px;
-}
-.gold{background:#fff;color:#ad842d}
-.emerald{background:#075b39;color:#fff}
-.mono{background:#111;color:#fff}
-.emerald header,.mono header{border-color:#555}
+body{margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Tahoma,sans-serif;transition:.3s}
+body.gold{--bg:#211a0c;--panel:#352a14;--accent:#e5bd65;--line:#66502a}
+body.green{--bg:#071b14;--panel:#10291f;--accent:#40c58a;--line:#294638}
+body.mono{--bg:#111;--panel:#222;--accent:#eee;--line:#444}
+header{padding:20px 16px;background:var(--panel);
+ border-bottom:1px solid var(--line);text-align:center}
+.brand{font-size:27px;font-weight:bold;letter-spacing:2px;color:var(--accent)}
+header p{font-size:12px;color:var(--muted);margin:8px 0 0}
+.themes{display:flex;justify-content:center;gap:9px;margin-top:15px}
+.themes button{border:1px solid var(--line);background:transparent;
+ color:var(--text);padding:8px 13px;border-radius:20px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;
+ background:var(--panel);position:sticky;top:0;z-index:5}
+nav a{white-space:nowrap;text-decoration:none;color:var(--text);
+ border:1px solid var(--line);padding:9px 13px;border-radius:20px;font-size:13px}
+main{max-width:650px;margin:auto;padding:16px}
+.welcome{padding:22px 16px;background:var(--panel);
+ border:1px solid var(--line);border-radius:17px;text-align:center}
+.welcome h2{color:var(--accent);font-size:20px}
+.welcome p{color:var(--muted);font-size:14px;line-height:1.9}
+.section{margin-top:18px;padding:17px;background:var(--panel);
+ border:1px solid var(--line);border-radius:15px}
+.section h3{margin:0 0 14px;color:var(--accent);font-size:16px}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{padding:15px 10px;border:1px solid var(--line);
+ border-radius:12px;text-align:center;color:var(--text);
+ background:transparent;font-size:14px}
+.item span{display:block;font-size:11px;color:var(--muted);margin-top:7px}
+.postbox textarea{width:100%;min-height:85px;padding:12px;
+ border-radius:10px;background:var(--bg);color:var(--text);
+ border:1px solid var(--line);font:inherit}
+.postbox button{margin-top:10px;padding:10px 18px;border:0;
+ border-radius:9px;background:var(--accent);color:#111;font-weight:bold}
+#posts article{padding:12px 0;border-bottom:1px solid var(--line);
+ line-height:1.8;overflow-wrap:anywhere}
+#posts small{color:var(--muted)}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 </style>
 </head>
-
-<body>
-<header>AZI-wish</header>
-
+<body class="green">
+<header>
+ <div class="brand">AZI-wish</div>
+ <p>همدلی • دوستی • فرهنگ • آینده</p>
+ <div class="themes">
+  <button onclick="setTheme('gold')">طلایی</button>
+  <button onclick="setTheme('green')">زمردی</button>
+  <button onclick="setTheme('mono')">سیاه‌وسفید</button>
+ </div>
+</header>
 <nav>
-<button>خانه</button>
-<button>اخبار</button>
-<button>مناظر</button>
-<button>حافظ و مولانا</button>
-<button>ویدئوها</button>
-<button>پیام‌رسان</button>
-<button>تماس تصویری</button>
-<button>پروفایل</button>
+ <a href="#home">خانه</a>
+ <a href="#news">اخبار</a>
+ <a href="#nature">مناظر</a>
+ <a href="#poetry">حافظ و مولانا</a>
+ <a href="#video">ویدئوها</a>
+ <a href="#messages">پیام‌ها</a>
+ <a href="#calls">تماس</a>
+ <a href="#profile">پروفایل</a>
 </nav>
-
 <main>
-<div class="themes">
-<button onclick="theme('gold')">طلایی</button>
-<button onclick="theme('emerald')">زمردی</button>
-<button onclick="theme('mono')">سیاه‌وسفید</button>
-</div>
+ <section class="welcome" id="home">
+  <h2>به AZI-wish خوش آمدید</h2>
+  <p>یک فضای مشترک برای همدلی، دوستی، آگاهی و نشر فرهنگ میان مردم جهان.</p>
+ </section>
 
-<h2>اخبار</h2>
-<h2>مناظر</h2>
-<h2>حافظ و مولانا</h2>
-<h2>ویدئوها</h2>
-<h2>پیام‌رسان</h2>
-<h2>تماس تصویری</h2>
+ <section class="section" id="news">
+  <h3>اخبار</h3>
+  <div class="items">
+   <div class="item">اخبار افغانستان<span>رویدادها و تازه‌ها</span></div>
+   <div class="item">اخبار جهان<span>آگاهی از جهان</span></div>
+  </div>
+ </section>
+
+ <section class="section" id="nature">
+  <h3>مناظر و طبیعت</h3>
+  <div class="items">
+   <div class="item">طبیعت افغانستان<span>کوه‌ها و دره‌ها</span></div>
+   <div class="item">مناظر جهان<span>زیبایی‌های زمین</span></div>
+  </div>
+ </section>
+
+ <section class="section" id="poetry">
+  <h3>ادبیات و شعر</h3>
+  <div class="items">
+   <div class="item">حضرت حافظ<span>غزلیات و ترجمه</span></div>
+   <div class="item">مولانا جلال‌الدین<span>اشعار و اندیشه‌ها</span></div>
+  </div>
+ </section>
+
+ <section class="section" id="video">
+  <h3>ویدئوها</h3>
+  <p>بخش تماشای ویدئوها در نسخه‌های بعدی فعال می‌شود.</p>
+ </section>
+
+ <section class="section" id="messages">
+  <h3>پیام‌رسان</h3>
+  <p>پیام‌رسان خصوصی در مرحله اتصال به سرور قرار دارد.</p>
+ </section>
+
+ <section class="section" id="calls">
+  <h3>تماس صوتی و تصویری</h3>
+  <p>قابلیت تماس واقعی نیازمند سرور و سیستم ارتباط زنده است.</p>
+ </section>
+
+ <section class="section postbox" id="profile">
+  <h3>پروفایل و نوشته‌ها</h3>
+  <input id="username" placeholder="نام شما" style="width:100%;padding:12px;margin-bottom:10px;border-radius:9px">
+  <textarea id="postText" placeholder="نوشته خود را اینجا بنویسید..."></textarea>
+  <button onclick="publishPost()">انتشار نوشته</button>
+  <div id="posts"></div>
+ </section>
 </main>
-
-<footer>AZI-wish</footer>
-
+<footer>AZI-wish © 2026 — همدلی و دوستی</footer>
 <script>
-function theme(name){
- document.body.className=name;
- localStorage.setItem('azi-theme',name);
+function setTheme(theme){
+ document.body.className=theme;
+ localStorage.setItem('azi-theme',theme);
 }
-theme(localStorage.getItem('azi-theme')||'gold');
+setTheme(localStorage.getItem('azi-theme')||'green');
+
+function publishPost(){
+ const name=document.getElementById('username').value.trim();
+ const content=document.getElementById('postText').value.trim();
+ if(!name||!content){alert('نام و متن نوشته را وارد کنید.');return;}
+ const article=document.createElement('article');
+ const title=document.createElement('strong');
+ title.textContent=name;
+ const paragraph=document.createElement('p');
+ paragraph.textContent=content;
+ const date=document.createElement('small');
+ date.textContent=new Date().toLocaleString('fa-AF');
+ article.append(title,paragraph,date);
+ document.getElementById('posts').prepend(article);
+ document.getElementById('postText').value='';
+}
 </script>
 </body>
 </html>
