@@ -70,6 +70,41 @@ a{ -webkit-tap-highlight-color:transparent}
 ::selection{background:#f7c5d2;color:var(--azi-ink)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* AZi Wish — celestial architecture theme inspired by the supplied reference */
+:root{--ink:#edf2f8;--muted:#aab8c8;--line:rgba(222,190,123,.24);--pink:#e8bd70;--violet:#6f91b5;--cyan:#8cc9e8;--rose:#d9b77b}
+html{background:#071321;color-scheme:dark}
+body{color:#edf2f8;background:radial-gradient(ellipse at 50% 24%,rgba(42,105,148,.42),transparent 38%),radial-gradient(ellipse at 8% 10%,rgba(26,59,92,.75),transparent 38%),linear-gradient(180deg,#06101e 0%,#0b1c30 48%,#071321 100%)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.9;background:
+ radial-gradient(ellipse 72% 13% at 50% 23%,transparent 56%,rgba(226,190,121,.78) 57%,rgba(255,226,164,.18) 58%,transparent 60%),
+ radial-gradient(ellipse 92% 16% at 50% 49%,transparent 58%,rgba(220,185,117,.62) 59%,rgba(255,225,164,.12) 60%,transparent 62%),
+ radial-gradient(ellipse 120% 20% at 50% 88%,transparent 62%,rgba(205,177,123,.45) 63%,transparent 64%),
+ linear-gradient(90deg,transparent 42%,rgba(95,181,226,.08) 48%,rgba(153,218,249,.25) 50%,rgba(95,181,226,.08) 52%,transparent 58%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(1,7,15,.12)),radial-gradient(ellipse at 50% 100%,rgba(129,183,214,.16),transparent 38%)}
+header{background:linear-gradient(180deg,rgba(5,15,27,.55),transparent)}
+.brand{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:2px;background:linear-gradient(110deg,#fff4d9,#d6ad67 50%,#fff1c9);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 24px rgba(223,186,115,.2)}
+.brand:before{content:none!important;display:none!important}
+.brand small{color:#d4c29e}
+header p{color:#aebdce}
+nav{background:rgba(5,16,29,.84);border-color:rgba(224,190,126,.2);box-shadow:0 8px 26px #0006}
+nav a{background:rgba(14,34,53,.82);border-color:rgba(224,190,126,.26);color:#e9e1d2}
+.glass,.section,.tile{background:linear-gradient(135deg,rgba(19,43,65,.91),rgba(8,24,41,.86));border:1px solid rgba(221,188,124,.24);box-shadow:0 18px 42px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.08);color:#edf2f8}
+.welcome h1,.section h2,.tile{color:#f2eee6}
+.welcome p,.muted,.tile small,.post small{color:#aab8c8}
+.section h2:before{color:#e2bd78}
+button,.action{background:linear-gradient(145deg,#d9b875,#9d7941);border:1px solid #f1dba7;color:#101b27;box-shadow:0 6px 20px rgba(204,165,93,.18)}
+button.love,.love{background:linear-gradient(120deg,#e0bd7a,#b68a4c);border-color:#f0d69e;color:#101b27}
+button.outline,.action.outline{background:rgba(10,28,46,.8);border-color:rgba(224,190,126,.38);color:#f1e7d3}
+input,textarea,select{background:rgba(5,19,33,.9);border-color:rgba(224,190,126,.25);color:#f3f5f7}
+input::placeholder,textarea::placeholder{color:#8194a8}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(135,198,232,.42);border-color:#8cc9e8}
+.notice{background:rgba(8,25,42,.82);border-color:rgba(224,190,126,.2);color:#c1cbd5}
+.post{border-color:rgba(224,190,126,.16)}
+.avatar{background:linear-gradient(145deg,#17334d,#0a1a2b);border-color:rgba(224,190,126,.32)}
+footer{border-color:rgba(224,190,126,.2);color:#9eacbc}
+footer a{color:#e2bd78}
+::selection{background:#d9b875;color:#071321}
+
 </style></head>
 <body>
 <header><div class="brand">AZi<small>W I S H</small></div><p>یک جهان، هزاران امکان</p><a class="action" href="./auth.html">ورود / ثبت‌نام</a></header>
