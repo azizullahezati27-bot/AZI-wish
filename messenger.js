@@ -110,7 +110,7 @@
  async function selectConversation(id,name){
   currentId=id;currentName=name;$('dmTitle').textContent='گفتگو با '+name;
   $('dmComposer').disabled=false;$('dmSend').disabled=false;
-  ['dmRecord','dmAudioFile','dmMediaFile'].forEach(id=>{if($(id))$(id).disabled=false});
+  ['dmRecord','dmAudioPick','dmMediaPick','dmAudioFile','dmMediaFile'].forEach(id=>{if($(id))$(id).disabled=false});
   if(channel){await db.removeChannel(channel);channel=null}
   channel=db.channel('azi-dm-'+id)
    .on('postgres_changes',{event:'*',schema:'public',table:'direct_messages',filter:'conversation_id=eq.'+id},()=>loadMessages())
