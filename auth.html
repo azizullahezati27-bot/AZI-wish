@@ -46,7 +46,8 @@ if(!window.supabase||!cfg||!cfg.url||!cfg.anonKey||cfg.url.includes('YOUR_')||cf
 $('configNotice').classList.remove('hidden');message('برای فعال‌شدن ثبت‌نام آنلاین، ابتدا تنظیمات Supabase را وارد کنید.','error');
 }else{
 client=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
-client.auth.getSession().then(({data,error})=>{if(error)message(error.message,'error');else if(data.session){message('وارد حساب شده‌اید: '+data.session.user.email,'success');$('logoutBtn').classList.remove('hidden')}else message('آمادهٔ ورود یا ثبت‌نام هستید.','success')});\nclient.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){setMode('reset');message('رمز عبور جدید خود را وارد کنید.','success')}});
+client.auth.getSession().then(({data,error})=>{if(error)message(error.message,'error');else if(data.session){message('وارد حساب شده‌اید: '+data.session.user.email,'success');$('logoutBtn').classList.remove('hidden')}else message('آمادهٔ ورود یا ثبت‌نام هستید.','success')});
+client.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){setMode('reset');message('رمز عبور جدید خود را وارد کنید.','success')}});
 }
 $('authForm').addEventListener('submit',async e=>{
 e.preventDefault();if(!client){message('اتصال Supabase هنوز تنظیم نشده است.','error');return}
