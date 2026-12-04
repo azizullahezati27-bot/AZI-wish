@@ -27,6 +27,24 @@ button.secondary{background:rgba(255,255,255,.86);border-color:#241a202b;color:#
 .error{color:#c51f48}.success{color:#237a52}
 footer{color:#756b72}
 
+
+/* AZI Wish — unified design tokens and component standards */
+:root{
+ --azi-ink:#171318;--azi-muted:#756b72;--azi-rose:#e94367;
+ --azi-rose-deep:#d92e57;--azi-border:rgba(48,35,42,.14);
+ --azi-surface:rgba(255,255,255,.88);--azi-radius:18px;
+ --azi-shadow:0 12px 34px rgba(62,35,45,.08);
+}
+button,.action,.link{font-family:inherit;font-weight:700;border-radius:13px;transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+button:focus-visible,.action:focus-visible,.link:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid rgba(233,67,103,.32);outline-offset:2px}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+input,textarea,select{border-radius:12px;min-height:44px}
+.glass,.section,.tile,main{border-radius:var(--azi-radius);box-shadow:var(--azi-shadow)}
+.notice{border-radius:12px;line-height:1.8}
+a{ -webkit-tap-highlight-color:transparent}
+::selection{background:#f7c5d2;color:var(--azi-ink)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
