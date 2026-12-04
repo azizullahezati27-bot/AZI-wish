@@ -298,7 +298,8 @@ $('refreshPosts').addEventListener('click',showPosts);
 init();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
-<script src="./messenger.js"></script>\n<script src="./calls.js"></script>
+<script src="./messenger.js"></script>
+<script src="./calls.js"></script>
 <script>
 document.querySelectorAll('[data-share]').forEach(button=>button.addEventListener('click',async()=>{
  const url=location.origin+location.pathname;
