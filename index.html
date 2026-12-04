@@ -36,7 +36,7 @@ input,textarea,select{width:100%;padding:12px;margin:0 0 11px;border:1.5px solid
 <footer>AZI-wish © 2026<br>ساخته شده با عشق برای مردم جهان ❤️<br><a href="./privacy.html">حریم خصوصی</a> | <a href="./terms.html">شرایط استفاده</a></footer>
 <script>
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
-let profile=read('azi-profile',null);
+let profile=read('azi-profile',null);if(profile&&Object.prototype.hasOwnProperty.call(profile,'password')){delete profile.password;localStorage.setItem('azi-profile',JSON.stringify(profile));}
 function renderProfile(){const view=document.getElementById('profileView'),editor=document.getElementById('profileEditor');if(profile){view.classList.remove('hidden');editor.classList.add('hidden');document.getElementById('profileName').textContent=profile.name;document.getElementById('profileBio').textContent=profile.bio||'عضو AZI-wish';document.getElementById('profileAvatar').textContent=profile.avatar}else{view.classList.add('hidden');editor.classList.remove('hidden')}}
 function showEditor(){document.getElementById('name').value=profile?.name||'';document.getElementById('bio').value=profile?.bio||'';document.getElementById('avatar').value=profile?.avatar||'😊';document.getElementById('profileEditor').classList.remove('hidden')}
 function saveProfile(){const name=document.getElementById('name').value.trim(),bio=document.getElementById('bio').value.trim();if(!name){alert('لطفاً نام خود را وارد کنید.');return}profile={name,bio,avatar:document.getElementById('avatar').value};localStorage.setItem('azi-profile',JSON.stringify(profile));renderProfile()}
