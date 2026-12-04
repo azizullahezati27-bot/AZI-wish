@@ -317,3 +317,76 @@ begin
     alter publication supabase_realtime add table public.direct_messages;
   end if;
 end $$;
+
+
+-- Private direct-message media foundation (applied to the live Supabase project).
+create table if not exists public.direct_message_media (
+  id uuid primary key default gen_random_uuid(),
+  conversation_id uuid not null references public.direct_conversations(id) on delete cascade,
+  sender_id uuid not null references auth.users(id) on delete cascade,
+  media_kind text not null check (media_kind in ('audio','image','video')),
+  object_path text not null unique,
+  original_name text,
+  content_type text not null,
+  byte_size bigint not null check (byte_size > 0 and byte_size <= 26214400),
+  play_count integer not null default 0 check (play_count >= 0),
+  delete_after timestamptz,
+  created_at timestamptz not null default now(),
+  constraint direct_message_media_path_matches check (object_path like conversation_id::text || '/%')
+);
+create index if not exists direct_message_media_conversation_idx on public.direct_message_media(conversation_id,created_at desc);
+create index if not exists direct_message_media_cleanup_idx on public.direct_message_media(delete_after) where delete_after is not null;
+alter table public.direct_message_media enable row level security;
+drop policy if exists "Conversation members read media metadata" on public.direct_message_media;
+create policy "Conversation members read media metadata" on public.direct_message_media for select to authenticated using (
+ exists(select 1 from public.direct_conversations c where c.id=conversation_id and auth.uid() in (c.user_a,c.user_b))
+);
+drop policy if exists "Conversation members upload own media metadata" on public.direct_message_media;
+create policy "Conversation members upload own media metadata" on public.direct_message_media for insert to authenticated with check (
+ sender_id=auth.uid() and play_count=0 and delete_after is null
+ and exists(select 1 from public.direct_conversations c where c.id=conversation_id and auth.uid() in (c.user_a,c.user_b))
+);
+grant select,insert on public.direct_message_media to authenticated;
+create or replace function public.register_direct_media_play(target_media uuid)
+returns table(plays integer, scheduled_delete_at timestamptz)
+language plpgsql security definer set search_path = ''
+as $$
+declare media_row public.direct_message_media%rowtype;
+begin
+ if auth.uid() is null then raise exception 'ابتدا وارد حساب شوید'; end if;
+ select m.* into media_row from public.direct_message_media m
+ join public.direct_conversations c on c.id=m.conversation_id
+ where m.id=target_media and auth.uid() in (c.user_a,c.user_b) for update of m;
+ if not found then raise exception 'فایل پیدا نشد یا دسترسی ندارید'; end if;
+ if media_row.media_kind <> 'audio' then raise exception 'شمارش پخش فقط برای صوت فعال است'; end if;
+ if media_row.delete_after is not null and media_row.delete_after <= now() then raise exception 'مهلت پخش این صوت پایان یافته است'; end if;
+ update public.direct_message_media set play_count=play_count+1,
+ delete_after=case when play_count+1 >= 3 then coalesce(delete_after,now()+interval '2 minutes') else delete_after end
+ where id=target_media returning play_count,delete_after into plays,scheduled_delete_at;
+ return next;
+end;
+$$;
+revoke all on function public.register_direct_media_play(uuid) from public;
+grant execute on function public.register_direct_media_play(uuid) to authenticated;
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values ('aziwish-private-media','aziwish-private-media',false,26214400,
+ array['audio/webm','audio/ogg','audio/mp4','audio/mpeg','audio/aac','image/jpeg','image/png','image/webp','image/gif','video/mp4','video/webm'])
+on conflict (id) do update set public=false,file_size_limit=excluded.file_size_limit,allowed_mime_types=excluded.allowed_mime_types;
+drop policy if exists "DM members upload into their conversation folder" on storage.objects;
+create policy "DM members upload into their conversation folder" on storage.objects for insert to authenticated with check (
+ bucket_id='aziwish-private-media' and exists(select 1 from public.direct_conversations c where c.id::text=(storage.foldername(name))[1] and auth.uid() in (c.user_a,c.user_b))
+);
+drop policy if exists "DM members read their conversation media" on storage.objects;
+create policy "DM members read their conversation media" on storage.objects for select to authenticated using (
+ bucket_id='aziwish-private-media' and exists(select 1 from public.direct_conversations c where c.id::text=(storage.foldername(name))[1] and auth.uid() in (c.user_a,c.user_b))
+);
+drop policy if exists "DM members remove media in their conversation" on storage.objects;
+create policy "DM members remove media in their conversation" on storage.objects for delete to authenticated using (
+ bucket_id='aziwish-private-media' and exists(select 1 from public.direct_conversations c where c.id::text=(storage.foldername(name))[1] and auth.uid() in (c.user_a,c.user_b))
+);
+do $$ begin
+ if exists(select 1 from pg_publication where pubname='supabase_realtime')
+ and not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='direct_message_media') then
+  alter publication supabase_realtime add table public.direct_message_media;
+ end if;
+end $$;
