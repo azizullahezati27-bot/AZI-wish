@@ -1,9 +1,13 @@
 (() => {
  'use strict';
  const $=id=>document.getElementById(id);
+ const BUCKET='aziwish-private-media';
  const say=message=>{const el=$('dmStatus');if(el)el.textContent=message};
- let db=null,session=null,currentId=null,currentName='',channel=null,loading=false;
- const esc=s=>String(s??'');
+ let db=null,session=null,currentId=null,currentName='',channel=null,recorder=null,recordedChunks=[];
+ const escapeText=s=>String(s??'');
+ const makeId=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+ const extFor=mime=>mime.includes('ogg')?'ogg':mime.includes('mp4')?'m4a':mime.includes('mpeg')?'mp3':mime.includes('png')?'png':mime.includes('webp')?'webp':mime.includes('gif')?'gif':mime.includes('video')?'mp4':mime.includes('jpeg')?'jpg':'webm';
+
  function addMessageRow(message,authorName){
   const wrap=document.createElement('div');
   wrap.style.cssText='padding:9px 11px;margin:8px 0;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--line);overflow-wrap:anywhere';
@@ -24,18 +28,67 @@
   }
   $('dmMessages').append(wrap);
  }
+
+ async function addMediaRows(){
+  const {data,error}=await db.from('direct_message_media')
+   .select('id,conversation_id,sender_id,media_kind,object_path,content_type,original_name,play_count,delete_after,fallback_delete_at,created_at')
+   .eq('conversation_id',currentId).order('created_at',{ascending:true}).limit(100);
+  if(error){say('دریافت رسانه‌ها ممکن نشد: '+error.message);return}
+  const ids=[...new Set((data||[]).map(x=>x.sender_id))];let names={};
+  if(ids.length){const p=await db.from('profiles').select('id,username,display_name').in('id',ids);(p.data||[]).forEach(x=>names[x.id]=x.display_name||x.username||'عضو AZi')}
+  for(const media of data||[]){
+   const card=document.createElement('div');card.style.cssText='padding:10px;margin:9px 0;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.04)';
+   const head=document.createElement('div');head.style.cssText='font-size:12px;color:var(--muted);margin-bottom:7px';
+   head.textContent=(names[media.sender_id]||'عضو AZi')+(media.sender_id===session.user.id?' (شما)':'')+' · '+new Date(media.created_at).toLocaleString('fa-AF');
+   card.append(head);
+   const expiredAt=media.delete_after||media.fallback_delete_at;
+   if(expiredAt&&new Date(expiredAt)<=new Date()){
+    const expired=document.createElement('p');expired.textContent='این رسانه در انتظار پاک‌سازی است.';card.append(expired);
+   }else if(media.media_kind==='audio'){
+    const play=document.createElement('button');play.type='button';play.className='outline';
+    play.textContent='▶ پخش صوت ('+media.play_count+'/3)';
+    play.disabled=media.play_count>=3;
+    const audio=document.createElement('audio');audio.preload='none';audio.style.display='block';audio.controls=false;
+    play.onclick=async()=>{
+     play.disabled=true;
+     const {data:count,error:countError}=await db.rpc('register_direct_media_play',{target_media:media.id});
+     if(countError){say(countError.message);play.disabled=media.play_count>=3;return}
+     const plays=Array.isArray(count)?count[0]?.plays:count?.plays;
+     media.play_count=Number(plays)||media.play_count+1;
+     play.textContent='▶ پخش صوت ('+media.play_count+'/3)';
+     const {data:urlData,error:urlError}=await db.storage.from(BUCKET).createSignedUrl(media.object_path,300);
+     if(urlError){say('بازکردن صوت ممکن نشد: '+urlError.message);return}
+     audio.src=urlData.signedUrl;
+     audio.onended=()=>{say(media.play_count>=3?'این صوت سه بار پخش شده و برای حذف زمان‌بندی شد.':'پخش صوت پایان یافت.');play.disabled=media.play_count>=3};
+     try{await audio.play();say('در حال پخش صوت…')}catch(e){say('پخش صوت ممکن نشد: '+e.message);play.disabled=media.play_count>=3}
+    };
+    card.append(play,audio);
+   }else{
+    const {data:urlData,error:urlError}=await db.storage.from(BUCKET).createSignedUrl(media.object_path,600);
+    if(urlError){const err=document.createElement('p');err.textContent='رسانه قابل دسترسی نیست.';card.append(err)}
+    else if(media.media_kind==='image'){
+     const img=document.createElement('img');img.src=urlData.signedUrl;img.alt='تصویر ارسالی';img.loading='lazy';img.style.cssText='display:block;max-width:100%;max-height:360px;border-radius:10px';card.append(img);
+    }else{
+     const video=document.createElement('video');video.src=urlData.signedUrl;video.controls=true;video.playsInline=true;video.style.cssText='display:block;width:100%;max-height:360px;border-radius:10px';card.append(video);
+    }
+   }
+   $('dmMessages').append(card);
+  }
+ }
+
  async function loadMessages(){
   if(!db||!session||!currentId)return;
   const box=$('dmMessages');box.replaceChildren();
   const {data,error}=await db.from('direct_messages').select('id,conversation_id,sender_id,body,created_at,deleted_for_everyone_at').eq('conversation_id',currentId).order('created_at',{ascending:true}).limit(150);
   if(error){say('دریافت پیام‌ها ناموفق بود: '+error.message);return}
-  const ids=[...new Set((data||[]).map(x=>x.sender_id))];
-  let names={};
+  const ids=[...new Set((data||[]).map(x=>x.sender_id))];let names={};
   if(ids.length){const p=await db.from('profiles').select('id,username,display_name').in('id',ids);(p.data||[]).forEach(x=>names[x.id]=x.display_name||x.username||'عضو AZi')}
   if(!data?.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='هنوز پیامی در این گفتگو نیست. اولین پیام را بفرستید.';box.append(empty)}
   (data||[]).forEach(m=>addMessageRow(m,names[m.sender_id]||'عضو AZi'));
+  await addMediaRows();
   box.scrollTop=box.scrollHeight;
  }
+
  async function refreshInbox(){
   if(!db||!session)return;
   const box=$('dmInbox');box.replaceChildren();
@@ -53,14 +106,19 @@
    box.append(b);
   });
  }
+
  async function selectConversation(id,name){
-  currentId=id;currentName=name;
-  $('dmTitle').textContent='گفتگو با '+name;
+  currentId=id;currentName=name;$('dmTitle').textContent='گفتگو با '+name;
   $('dmComposer').disabled=false;$('dmSend').disabled=false;
+  ['dmRecord','dmAudioFile','dmMediaFile'].forEach(id=>{if($(id))$(id).disabled=false});
   if(channel){await db.removeChannel(channel);channel=null}
-  channel=db.channel('azi-dm-'+id).on('postgres_changes',{event:'*',schema:'public',table:'direct_messages',filter:'conversation_id=eq.'+id},()=>loadMessages()).subscribe();
+  channel=db.channel('azi-dm-'+id)
+   .on('postgres_changes',{event:'*',schema:'public',table:'direct_messages',filter:'conversation_id=eq.'+id},()=>loadMessages())
+   .on('postgres_changes',{event:'*',schema:'public',table:'direct_message_media',filter:'conversation_id=eq.'+id},()=>loadMessages())
+   .subscribe();
   await loadMessages();
  }
+
  async function startConversation(){
   if(!db||!session){say('برای پیام‌دادن ابتدا وارد حساب شوید.');return}
   const username=$('dmUsername').value.trim().toLowerCase();
@@ -71,12 +129,11 @@
   if(found.data.id===session.user.id){say('نمی‌توانید با حساب خودتان گفتگو باز کنید.');$('dmStart').disabled=false;return}
   const opened=await db.rpc('open_direct_conversation',{target_user:found.data.id});
   $('dmStart').disabled=false;
-  if(opened.error){say('ساخت گفتگو ناموفق بود. ابتدا فایل schema.sql را در Supabase اجرا کنید. '+opened.error.message);return}
-  $('dmUsername').value='';
-  say('گفتگوی خصوصی آماده است.');
-  await refreshInbox();
+  if(opened.error){say('ساخت گفتگو ناموفق بود: '+opened.error.message);return}
+  $('dmUsername').value='';say('گفتگوی خصوصی آماده است.');await refreshInbox();
   await selectConversation(opened.data,found.data.display_name||found.data.username);
  }
+
  async function sendMessage(){
   if(!db||!session||!currentId)return;
   const field=$('dmComposer'),body=field.value.trim();if(!body)return;
@@ -86,6 +143,53 @@
   if(error){say('ارسال پیام ناموفق بود: '+error.message);return}
   field.value='';say('پیام ارسال شد.');await loadMessages();await refreshInbox();
  }
+
+ async function uploadMedia(file,kind){
+  if(!db||!session||!currentId){say('ابتدا یک گفتگوی خصوصی را باز کنید.');return}
+  if(!file)return;
+  if(file.size>25*1024*1024){say('حجم فایل نباید بیشتر از ۲۵ مگابایت باشد.');return}
+  const mime=file.type||'';
+  const valid=kind==='audio'?mime.startsWith('audio/'):kind==='image'?mime.startsWith('image/'):mime.startsWith('video/');
+  if(!valid){say('نوع فایل با گزینه انتخاب‌شده مطابقت ندارد.');return}
+  const allowed=['audio/webm','audio/ogg','audio/mp4','audio/mpeg','audio/aac','image/jpeg','image/png','image/webp','image/gif','video/mp4','video/webm'];
+  if(!allowed.includes(mime)){say('این قالب فایل پشتیبانی نمی‌شود.');return}
+  const path=currentId+'/'+session.user.id+'/'+makeId()+'.'+extFor(mime);
+  say('در حال بارگذاری رسانه…');
+  const {error:uploadError}=await db.storage.from(BUCKET).upload(path,file,{contentType:mime,upsert:false});
+  if(uploadError){say('بارگذاری ناموفق بود: '+uploadError.message);return}
+  const expiry=kind==='audio'?{fallback_delete_at:new Date(Date.now()+12*60*60*1000).toISOString()}:{delete_after:new Date(Date.now()+12*60*60*1000).toISOString()};
+  const {error:rowError}=await db.from('direct_message_media').insert({
+   conversation_id:currentId,sender_id:session.user.id,media_kind:kind,object_path:path,
+   original_name:(file.name||('AZi-'+kind)).slice(0,180),content_type:mime,byte_size:file.size,...expiry
+  });
+  if(rowError){await db.storage.from(BUCKET).remove([path]);say('ثبت اطلاعات رسانه ناموفق بود: '+rowError.message);return}
+  say(kind==='audio'?'صوت فرستاده شد؛ پس از سه پخش، دو دقیقه بعد برای حذف زمان‌بندی می‌شود.': 'رسانه فرستاده شد؛ زمان انقضای آن ۱۲ ساعت است.');
+  await loadMessages();
+ }
+
+ async function toggleRecording(){
+  if(!db||!session||!currentId){say('ابتدا یک گفتگوی خصوصی را باز کنید.');return}
+  const button=$('dmRecord');
+  if(recorder&&recorder.state==='recording'){recorder.stop();button.textContent='در حال آماده‌سازی صوت…';button.disabled=true;return}
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){say('ضبط صوت در این مرورگر پشتیبانی نمی‌شود.');return}
+  try{
+   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   const choices=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4'];
+   const mime=choices.find(x=>MediaRecorder.isTypeSupported(x));
+   recorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+   recordedChunks=[];
+   recorder.ondataavailable=e=>{if(e.data&&e.data.size)recordedChunks.push(e.data)};
+   recorder.onstop=async()=>{
+    stream.getTracks().forEach(t=>t.stop());
+    const blob=new Blob(recordedChunks,{type:recorder.mimeType||'audio/webm'});
+    const file=new File([blob],'azi-voice.'+extFor(blob.type),{type:blob.type});
+    button.disabled=false;button.textContent='ضبط پیام صوتی';
+    await uploadMedia(file,'audio');
+   };
+   recorder.start();button.textContent='پایان ضبط و ارسال';say('در حال ضبط صوت… برای پایان، دکمه را بزنید.');
+  }catch(e){say('اجازه ضبط صوت داده نشد: '+e.message)}
+ }
+
  async function hideMessage(id){
   const {error}=await db.rpc('hide_direct_message',{target_message:id});
   if(error){say('حذف پیام برای شما انجام نشد: '+error.message);return}
@@ -97,21 +201,25 @@
   if(error){say('حذف برای همه ناموفق بود: '+error.message);return}
   say('پیام برای هر دو طرف حذف شد.');await loadMessages();
  }
+
  async function boot(){
-  const ctx=window.AZI_GET_MESSENGER_CONTEXT?.();
-  if(!ctx?.db)return;
+  const ctx=window.AZI_GET_MESSENGER_CONTEXT?.();if(!ctx?.db)return;
   db=ctx.db;session=ctx.session;
   if(!session){
-   say('برای استفاده از پیام‌رسان، ابتدا وارد حساب AZi Wish شوید.');
-   $('dmComposer').disabled=true;$('dmSend').disabled=true;$('dmInbox').textContent='پس از ورود، گفتگوهای شما نمایش داده می‌شود.';
+   say('برای استفاده از پیام‌رسان، ابتدا وارد حساب شوید.');
+   $('dmComposer').disabled=true;$('dmSend').disabled=true;
+   ['dmRecord','dmAudioFile','dmMediaFile'].forEach(id=>{if($(id))$(id).disabled=true});
+   $('dmInbox').textContent='پس از ورود، گفتگوهای شما نمایش داده می‌شود.';
    if(channel){await db.removeChannel(channel);channel=null}
    currentId=null;$('dmTitle').textContent='گفتگو را انتخاب کنید';$('dmMessages').replaceChildren();return;
   }
-  await refreshInbox();
-  say('پیام‌رسان خصوصی آماده است. نام کاربری مخاطب را وارد کنید.');
+  await refreshInbox();say('پیام‌رسان خصوصی آماده است. نام کاربری مخاطب را وارد کنید.');
  }
  $('dmStart')?.addEventListener('click',startConversation);
  $('dmSend')?.addEventListener('click',sendMessage);
+ $('dmRecord')?.addEventListener('click',toggleRecording);
+ $('dmAudioFile')?.addEventListener('change',e=>{const f=e.target.files?.[0];if(f)uploadMedia(f,'audio');e.target.value=''});
+ $('dmMediaFile')?.addEventListener('change',e=>{const f=e.target.files?.[0];if(f)uploadMedia(f,f.type.startsWith('image/')?'image':'video');e.target.value=''});
  $('dmComposer')?.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}});
  window.addEventListener('azi-auth-ready',boot);
  document.addEventListener('DOMContentLoaded',boot);
