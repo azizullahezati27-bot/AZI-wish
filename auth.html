@@ -4,53 +4,53 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fffafc"><title>ورود و ثبت‌نام | AZi Wish</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% 15%,#f5dfe8,transparent 38%),radial-gradient(ellipse at 85% 80%,#eee5ed,transparent 36%),linear-gradient(145deg,#fff,#fbf7f9 55%,#f4edf1);color:#211b20;font:16px/1.9 Tahoma,Arial,sans-serif;display:grid;place-items:center;padding:18px}
-main{width:min(100%,520px);margin:20px auto;padding:26px;border:1px solid #fff;border-radius:24px;background:linear-gradient(135deg,#ffffffed,#fff9fc);box-shadow:0 18px 55px #8b62731a,inset 0 1px #fff,0 0 0 1px #eadde5;backdrop-filter:blur(20px)}
-h1{margin-top:0;text-align:center;background:linear-gradient(110deg,#171717,#8e596e 42%,#e62955 72%,#c9a5b8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.muted{color:#756b72;font-size:13px;text-align:center}
-input{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #e4d7de;border-radius:12px;background:#fff;color:#211b20;font:inherit}
-button,.link{display:inline-block;border:1px solid #302a30;border-radius:12px;padding:10px 16px;background:linear-gradient(110deg,#171717,#393039);color:#fff;font:inherit;text-decoration:none;cursor:pointer;margin:4px 0;box-shadow:0 6px 16px #211b2012}
-button.secondary{background:#fff;color:#282228;border-color:#d9cbd3}.tabs{display:flex;gap:8px;margin:16px 0}.tabs button{flex:1}
-.notice{padding:12px;background:#fff8fb;border:1px solid #eadde5;border-radius:12px;font-size:13px;white-space:pre-wrap;color:#655b63}
+*{box-sizing:border-box}
+:root{--ink:#211820;--muted:#796b73;--rose:#d94368;--line:#eadde3;--paper:#fffdfd}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;padding:34px 16px 50px;color:var(--ink);font:15px/2 Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 12% 8%,#f9e4eb 0,transparent 34%),radial-gradient(ellipse at 90% 35%,#f1e8ed 0,transparent 35%),linear-gradient(180deg,#fff 0%,#fcf7f9 48%,#f5edf1 100%)}
+.page{width:min(100%,620px);margin:0 auto}
+.brand-head{text-align:center;padding:8px 12px 30px}
+.brand-name{font-family:Georgia,'Times New Roman',serif;font-size:clamp(42px,10vw,62px);font-weight:400;letter-spacing:1.5px;line-height:1.2;color:#241820;margin:0}
+.brand-name span{color:var(--rose);font-weight:400}
+.brand-ornament{font-family:Georgia,serif;direction:ltr;letter-spacing:5px;font-size:17px;color:#c78c9f;margin:8px auto 4px}
+.brand-caption{font-size:12px;letter-spacing:2px;color:#88747d;margin:0}
+.magazine-page{position:relative;margin:0 0 18px;padding:25px 23px;border:1px solid rgba(91,54,69,.12);border-radius:4px 24px 24px 4px;background:linear-gradient(130deg,rgba(255,255,255,.97),rgba(255,249,251,.91));box-shadow:0 15px 38px rgba(64,37,48,.07),inset 4px 0 0 rgba(217,67,104,.10)}
+.magazine-page:before{content:"";position:absolute;right:0;top:22px;bottom:22px;width:2px;background:linear-gradient(transparent,#e9cbd5,transparent)}
+.page-kicker{font-size:10px;letter-spacing:2px;color:#b17a8c;margin:0 0 6px}
+h1{font-size:23px;font-weight:500;text-align:center;margin:0 0 5px;color:#271a21}
+h2{font-size:19px;font-weight:500;margin:0 0 10px;color:#2a1d24}
+.muted{color:var(--muted);font-size:13px;text-align:center;margin:4px 0 15px}
+input{display:block;width:100%;padding:12px 13px;margin:7px 0 13px;border:1px solid #e6d8de;border-radius:11px;background:#fff;color:#211820;font:inherit;min-height:46px}
+label{font-size:13px;color:#51434a}
+button,.link{display:inline-block;border:1px solid #251b21;border-radius:12px;padding:10px 16px;background:linear-gradient(145deg,#211820,#45313c);color:#fff;font:inherit;text-decoration:none;cursor:pointer;margin:4px 0;box-shadow:0 6px 16px #211b2012}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.secondary{background:#fff;color:#282228;border-color:#dfcfd7;box-shadow:none}
+.tabs{display:flex;gap:8px;margin:16px 0}.tabs button{flex:1}
+.notice{padding:12px;background:#fff9fb;border:1px solid #eadde5;border-radius:11px;font-size:13px;white-space:pre-wrap;color:#655b63;line-height:1.8}
 .error{color:#bd163d}.success{color:#28734f}.hidden{display:none!important}
-footer{text-align:center;color:#c5bfd8;font-size:12px;margin:20px}
-
-/* AZI Wish — matching crystal romantic account screen */
-body{background:radial-gradient(ellipse at 15% 12%,rgba(255,220,231,.9),transparent 38%),radial-gradient(ellipse at 88% 82%,rgba(239,226,232,.9),transparent 36%),linear-gradient(145deg,#fff,#fff8fa 58%,#f6f0f3);color:#171318}
-main{border:1px solid rgba(70,42,53,.14);background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,247,250,.78));box-shadow:0 18px 55px rgba(62,35,45,.09),inset 0 1px 0 #fff;backdrop-filter:blur(22px)}
-h1{background:linear-gradient(120deg,#171318 8%,#8e5267 42%,#e94367 70%,#171318 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.muted{color:#756b72}
-input{background:rgba(255,255,255,.95);border-color:#30232a25;color:#171318}
-button,.link{background:linear-gradient(145deg,#171318,#30252c);border:1px solid #171318;color:#fff;box-shadow:0 5px 14px rgba(30,20,25,.1)}
-button.secondary{background:rgba(255,255,255,.86);border-color:#241a202b;color:#171318}
-.notice{background:rgba(255,255,255,.82);border-color:#3c29321c;color:#62545b}
-.error{color:#c51f48}.success{color:#237a52}
-footer{color:#756b72}
-
-
-/* AZI Wish — unified design tokens and component standards */
-:root{
- --azi-ink:#171318;--azi-muted:#756b72;--azi-rose:#e94367;
- --azi-rose-deep:#d92e57;--azi-border:rgba(48,35,42,.14);
- --azi-surface:rgba(255,255,255,.88);--azi-radius:18px;
- --azi-shadow:0 12px 34px rgba(62,35,45,.08);
-}
-button,.action,.link{font-family:inherit;font-weight:700;border-radius:13px;transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
-button:focus-visible,.action:focus-visible,.link:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid rgba(233,67,103,.32);outline-offset:2px}
-button:disabled{opacity:.55;cursor:not-allowed;transform:none}
-input,textarea,select{border-radius:12px;min-height:44px}
-.glass,.section,.tile,main{border-radius:var(--azi-radius);box-shadow:var(--azi-shadow)}
-.notice{border-radius:12px;line-height:1.8}
-a{ -webkit-tap-highlight-color:transparent}
-::selection{background:#f7c5d2;color:var(--azi-ink)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-
+.magazine-copy{font-size:14px;color:#665961;margin:0}
+.magazine-number{font-family:Georgia,serif;font-size:34px;line-height:1;color:#e6c5d0;margin-bottom:7px}
+.magazine-list{display:grid;gap:13px}
+.magazine-item{padding-bottom:12px;border-bottom:1px solid #eee3e8}
+.magazine-item:last-child{padding-bottom:0;border:0}
+footer{text-align:center;color:#8a7b82;font-size:11px;margin:28px 0 0}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #e9436755;outline-offset:2px}
+::selection{background:#f7c5d2;color:#171318}
+@media(max-width:480px){body{padding:22px 12px 38px}.magazine-page{padding:21px 18px}.brand-head{padding-bottom:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
 </head>
-<body><main>
-<h1>AZi Wish | حساب کاربری</h1>
+<body><div class="page">
+<header class="brand-head" aria-label="AZi Wish">
+  <div class="brand-name">AZi <span>wish</span></div>
+  <div class="brand-ornament" aria-hidden="true">))((()))))</div>
+  <p class="brand-caption">A WORLD OF WISHES</p>
+</header>
+<main class="magazine-page">
+<p class="page-kicker">01 / YOUR SPACE</p>
+<h1>صفحه شخصی شما</h1>
 <p class="muted">به فضای شخصی AZi Wish وارد شوید یا حساب تازه بسازید.</p>
 <div id="configNotice" class="notice hidden">اتصال سرویس هنوز تنظیم نشده است. فایل supabase-config.js را با Project URL و کلید عمومی anon/publishable پروژهٔ Supabase تکمیل کنید. هرگز کلید service_role را در مرورگر قرار ندهید.</div>
 <div class="tabs"><button id="loginTab" type="button">ورود</button><button id="signupTab" type="button" class="secondary">ثبت‌نام</button></div>
@@ -63,7 +63,22 @@ a{ -webkit-tap-highlight-color:transparent}
 <div id="status" class="notice" role="status" aria-live="polite">در حال بررسی تنظیمات اتصال…</div>
 <a class="link" href="./index.html">بازگشت به خانه</a>
 <button id="logoutBtn" type="button" class="secondary hidden">خروج از حساب</button>
-</main><footer>AZI-wish © 2026</footer>
+</main>
+<section class="magazine-page" aria-label="راهنمای شروع">
+  <div class="magazine-number">02</div>
+  <p class="page-kicker">WELCOME TO AZI WISH</p>
+  <h2>آغاز یک دنیای تازه</h2>
+  <p class="magazine-copy">پس از ورود، می‌توانید صفحه شخصی خود را بسازید و به بخش‌های اجتماعی AZi Wish دسترسی پیدا کنید.</p>
+</section>
+<section class="magazine-page" aria-label="حریم خصوصی">
+  <div class="magazine-number">03</div>
+  <p class="page-kicker">YOUR PRIVACY MATTERS</p>
+  <h2>حریم خصوصی، در اولویت</h2>
+  <p class="magazine-copy">رمز عبور خود را محرمانه نگه دارید و تنها اطلاعاتی را در پروفایل بنویسید که مایل به شریک‌ساختن آن هستید.</p>
+  <p style="text-align:center;margin:18px 0 0"><a class="link" href="./privacy.html">مطالعه حریم خصوصی</a></p>
+</section>
+<footer>AZi wish © 2026</footer>
+</div>
 <script>
 (function(){
 'use strict';
