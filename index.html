@@ -1,156 +1,398 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#075b39">
-<meta name="description" content="AZI-wish - شبکه اجتماعی همدلی و دوستی">
-<title>AZI-wish</title>
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" href="./file_000000007c348211847f01e8e742e3ed.png">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="AZI-wish | همدلی، عشق، دوستی و فرهنگ">
+<title>AZI-wish | دنیای دوستی</title>
+
 <style>
-:root{
- --bg:#071b14;--panel:#10291f;--text:#f5f5f0;
- --accent:#d6ad55;--muted:#a9b9ae;--line:#294638
+:root {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --text: #111111;
+  --accent: #ed1235;
+  --line: #171717;
+  --muted: #777777;
+  --black: #080808;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,Tahoma,sans-serif;transition:.3s}
-body.gold{--bg:#211a0c;--panel:#352a14;--accent:#e5bd65;--line:#66502a}
-body.green{--bg:#071b14;--panel:#10291f;--accent:#40c58a;--line:#294638}
-body.mono{--bg:#111;--panel:#222;--accent:#eee;--line:#444}
-header{padding:20px 16px;background:var(--panel);
- border-bottom:1px solid var(--line);text-align:center}
-.brand{font-size:27px;font-weight:bold;letter-spacing:2px;color:var(--accent)}
-header p{font-size:12px;color:var(--muted);margin:8px 0 0}
-.themes{display:flex;justify-content:center;gap:9px;margin-top:15px}
-.themes button{border:1px solid var(--line);background:transparent;
- color:var(--text);padding:8px 13px;border-radius:20px}
-nav{display:flex;gap:8px;overflow-x:auto;padding:12px;
- background:var(--panel);position:sticky;top:0;z-index:5}
-nav a{white-space:nowrap;text-decoration:none;color:var(--text);
- border:1px solid var(--line);padding:9px 13px;border-radius:20px;font-size:13px}
-main{max-width:650px;margin:auto;padding:16px}
-.welcome{padding:22px 16px;background:var(--panel);
- border:1px solid var(--line);border-radius:17px;text-align:center}
-.welcome h2{color:var(--accent);font-size:20px}
-.welcome p{color:var(--muted);font-size:14px;line-height:1.9}
-.section{margin-top:18px;padding:17px;background:var(--panel);
- border:1px solid var(--line);border-radius:15px}
-.section h3{margin:0 0 14px;color:var(--accent);font-size:16px}
-.items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.item{padding:15px 10px;border:1px solid var(--line);
- border-radius:12px;text-align:center;color:var(--text);
- background:transparent;font-size:14px}
-.item span{display:block;font-size:11px;color:var(--muted);margin-top:7px}
-.postbox textarea{width:100%;min-height:85px;padding:12px;
- border-radius:10px;background:var(--bg);color:var(--text);
- border:1px solid var(--line);font:inherit}
-.postbox button{margin-top:10px;padding:10px 18px;border:0;
- border-radius:9px;background:var(--accent);color:#111;font-weight:bold}
-#posts article{padding:12px 0;border-bottom:1px solid var(--line);
- line-height:1.8;overflow-wrap:anywhere}
-#posts small{color:var(--muted)}
-footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 30px 15px;
+  border-bottom: 2px solid var(--line);
+  background: white;
+}
+
+.brand {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: var(--black);
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+header p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+nav {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 14px;
+  background: white;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  background: var(--black);
+  border-radius: 25px;
+  padding: 11px 17px;
+  white-space: nowrap;
+  font-size: 13px;
+  transition: .2s;
+}
+
+nav a:hover {
+  background: var(--accent);
+}
+
+main {
+  max-width: 720px;
+  margin: auto;
+  padding: 18px;
+}
+
+.welcome {
+  text-align: center;
+  padding: 40px 18px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: white;
+}
+
+.welcome h2 {
+  font-size: 25px;
+}
+
+.welcome h2 span {
+  color: var(--accent);
+}
+
+.welcome p {
+  color: var(--muted);
+  line-height: 2;
+  font-size: 14px;
+}
+
+.section {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+
+.section h3 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+.section h3::before {
+  content: "♥ ";
+  color: var(--accent);
+}
+
+.items {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.item {
+  border: 1px solid var(--line);
+  padding: 20px 10px;
+  border-radius: 12px;
+  text-align: center;
+  background: white;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.item:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.item span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 9px;
+  font-weight: normal;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: var(--black);
+  color: white;
+  font-weight: bold;
+  transition: .2s;
+}
+
+button:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+}
+
+.love-button {
+  background: var(--accent);
+  color: white;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  color: black;
+  font: inherit;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--accent);
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+#posts article {
+  border-top: 1px solid #222;
+  padding: 15px 0;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+#posts small {
+  color: var(--muted);
+}
+
+footer {
+  margin-top: 30px;
+  border-top: 2px solid var(--line);
+  padding: 25px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media(max-width:450px) {
+  .brand {font-size: 29px;}
+  main {padding: 12px;}
+  .section {padding: 15px;}
+}
 </style>
 </head>
-<body class="green">
+
+<body>
+
 <header>
- <div class="brand">AZI-wish</div>
- <p>همدلی • دوستی • فرهنگ • آینده</p>
- <div class="themes">
-  <button onclick="setTheme('gold')">طلایی</button>
-  <button onclick="setTheme('green')">زمردی</button>
-  <button onclick="setTheme('mono')">سیاه‌وسفید</button>
- </div>
+  <div class="brand">AZI<span>-</span>wish</div>
+  <p>عشق • همدلی • دوستی • فرهنگ • آینده</p>
+  <button class="love-button"
+    onclick="alert('با عشق، برای تمام مردم جهان ❤️')">
+    ♥ با عشق
+  </button>
 </header>
+
 <nav>
- <a href="#home">خانه</a>
- <a href="#news">اخبار</a>
- <a href="#nature">مناظر</a>
- <a href="#poetry">حافظ و مولانا</a>
- <a href="#video">ویدئوها</a>
- <a href="#messages">پیام‌ها</a>
- <a href="#calls">تماس</a>
- <a href="#profile">پروفایل</a>
+  <a href="#home">خانه</a>
+  <a href="#news">اخبار</a>
+  <a href="#nature">مناظر</a>
+  <a href="#poetry">شعر و ادبیات</a>
+  <a href="#video">ویدئوها</a>
+  <a href="#messages">پیام‌ها</a>
+  <a href="#calls">تماس</a>
+  <a href="#profile">پروفایل</a>
 </nav>
+
 <main>
- <section class="welcome" id="home">
-  <h2>به AZI-wish خوش آمدید</h2>
-  <p>یک فضای مشترک برای همدلی، دوستی، آگاهی و نشر فرهنگ میان مردم جهان.</p>
- </section>
 
- <section class="section" id="news">
-  <h3>اخبار</h3>
+<section class="welcome" id="home">
+  <h2>به <span>AZI-wish</span> خوش آمدید ❤️</h2>
+  <p>
+    دنیایی برای عشق، دوستی، همدلی و آگاهی.
+    جایی که انسان‌ها با فرهنگ‌ها و زبان‌های مختلف
+    در کنار یکدیگر قرار می‌گیرند.
+  </p>
+  <button onclick="location.href='#profile'">
+    شروع کنید
+  </button>
+</section>
+
+<section class="section" id="news">
+  <h3>اخبار و تازه‌ها</h3>
   <div class="items">
-   <div class="item">اخبار افغانستان<span>رویدادها و تازه‌ها</span></div>
-   <div class="item">اخبار جهان<span>آگاهی از جهان</span></div>
+    <div class="item">اخبار افغانستان
+      <span>رویدادها و تازه‌ها</span>
+    </div>
+    <div class="item">اخبار جهان
+      <span>آگاهی از جهان</span>
+    </div>
   </div>
- </section>
+</section>
 
- <section class="section" id="nature">
+<section class="section" id="nature">
   <h3>مناظر و طبیعت</h3>
   <div class="items">
-   <div class="item">طبیعت افغانستان<span>کوه‌ها و دره‌ها</span></div>
-   <div class="item">مناظر جهان<span>زیبایی‌های زمین</span></div>
+    <div class="item">طبیعت افغانستان
+      <span>کوه‌ها و دره‌ها</span>
+    </div>
+    <div class="item">زیبایی جهان
+      <span>مناظر زمین</span>
+    </div>
   </div>
- </section>
+</section>
 
- <section class="section" id="poetry">
-  <h3>ادبیات و شعر</h3>
+<section class="section" id="poetry">
+  <h3>شعر و ادبیات</h3>
   <div class="items">
-   <div class="item">حضرت حافظ<span>غزلیات و ترجمه</span></div>
-   <div class="item">مولانا جلال‌الدین<span>اشعار و اندیشه‌ها</span></div>
+    <div class="item">حافظ شیرازی
+      <span>غزلیات و اندیشه‌ها</span>
+    </div>
+    <div class="item">مولانا جلال‌الدین
+      <span>عشق و عرفان</span>
+    </div>
   </div>
- </section>
+</section>
 
- <section class="section" id="video">
+<section class="section" id="video">
   <h3>ویدئوها</h3>
-  <p>بخش تماشای ویدئوها در نسخه‌های بعدی فعال می‌شود.</p>
- </section>
+  <p>دنیای ویدئو و محتوای تصویری AZI-wish.</p>
+  <p>اتصال و پخش آنلاین در مرحله بعد توسعه داده می‌شود.</p>
+</section>
 
- <section class="section" id="messages">
+<section class="section" id="messages">
   <h3>پیام‌رسان</h3>
-  <p>پیام‌رسان خصوصی در مرحله اتصال به سرور قرار دارد.</p>
- </section>
+  <p>فضایی برای ارتباط و گفت‌وگوی دوستانه.</p>
+  <p>اتصال پیام‌رسان خصوصی نیازمند سرور است.</p>
+</section>
 
- <section class="section" id="calls">
+<section class="section" id="calls">
   <h3>تماس صوتی و تصویری</h3>
-  <p>قابلیت تماس واقعی نیازمند سرور و سیستم ارتباط زنده است.</p>
- </section>
+  <p>ارتباط زنده با دوستان در سراسر جهان.</p>
+</section>
 
- <section class="section postbox" id="profile">
-  <h3>پروفایل و نوشته‌ها</h3>
-  <input id="username" placeholder="نام شما" style="width:100%;padding:12px;margin-bottom:10px;border-radius:9px">
-  <textarea id="postText" placeholder="نوشته خود را اینجا بنویسید..."></textarea>
-  <button onclick="publishPost()">انتشار نوشته</button>
+<section class="section" id="profile">
+  <h3>پروفایل و انتشار نوشته</h3>
+
+  <input id="username"
+    placeholder="نام شما">
+
+  <textarea id="postText"
+    placeholder="احساسات و نوشته خود را بنویسید..."></textarea>
+
+  <button onclick="publishPost()">
+    انتشار نوشته
+  </button>
+
   <div id="posts"></div>
- </section>
-</main>
-<footer>AZI-wish © 2026 — همدلی و دوستی</footer>
-<script>
-function setTheme(theme){
- document.body.className=theme;
- localStorage.setItem('azi-theme',theme);
-}
-setTheme(localStorage.getItem('azi-theme')||'green');
+</section>
 
-function publishPost(){
- const name=document.getElementById('username').value.trim();
- const content=document.getElementById('postText').value.trim();
- if(!name||!content){alert('نام و متن نوشته را وارد کنید.');return;}
- const article=document.createElement('article');
- const title=document.createElement('strong');
- title.textContent=name;
- const paragraph=document.createElement('p');
- paragraph.textContent=content;
- const date=document.createElement('small');
- date.textContent=new Date().toLocaleString('fa-AF');
- article.append(title,paragraph,date);
- document.getElementById('posts').prepend(article);
- document.getElementById('postText').value='';
+</main>
+
+<footer>
+  AZI-wish © 2026
+  <br><br>
+  ساخته شده با عشق برای مردم جهان ❤️
+</footer>
+
+<script>
+function publishPost() {
+  const name = document.getElementById("username")
+    .value.trim();
+
+  const content = document.getElementById("postText")
+    .value.trim();
+
+  if (!name || !content) {
+    alert("نام و نوشته خود را وارد کنید.");
+    return;
+  }
+
+  const posts = JSON.parse(
+    localStorage.getItem("azi-posts") || "[]"
+  );
+
+  posts.unshift({
+    name: name,
+    content: content,
+    date: new Date().toLocaleString("fa-AF")
+  });
+
+  localStorage.setItem("azi-posts", JSON.stringify(posts));
+
+  document.getElementById("postText").value = "";
+
+  showPosts();
 }
+
+function showPosts() {
+  const posts = JSON.parse(
+    localStorage.getItem("azi-posts") || "[]"
+  );
+
+  const container = document.getElementById("posts");
+  container.replaceChildren();
+
+  posts.forEach(post => {
+    const article = document.createElement("article");
+    const title = document.createElement("strong");
+    const paragraph = document.createElement("p");
+    const date = document.createElement("small");
+
+    title.textContent = post.name;
+    paragraph.textContent = post.content;
+    date.textContent = post.date;
+
+    article.append(title, paragraph, date);
+    container.append(article);
+  });
+}
+
+showPosts();
 </script>
+
 </body>
 </html>
