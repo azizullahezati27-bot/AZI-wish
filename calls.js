@@ -16,7 +16,15 @@
  };
  const current=()=>window.AZI_GET_ACTIVE_CONVERSATION?.()||{};
  async function subscribeToConversation(id){
-  if(channels.has(id)){const existing=channels.get(id);return existing.state==='joined'}
+  if(channels.has(id)){
+   const existing=channels.get(id);
+   if(existing.state==='joined')return true;
+   return await new Promise(resolve=>{
+    let done=false;
+    const poll=setInterval(()=>{if(existing.state==='joined'&&!done){done=true;clearInterval(poll);clearTimeout(timer);resolve(true)}},120);
+    const timer=setTimeout(()=>{if(!done){done=true;clearInterval(poll);resolve(false)}},9000);
+   });
+  }
   try{await db.realtime.setAuth()}catch(e){setStatus('تأیید تماس ناموفق بود: '+e.message);return false}
   const ch=db.channel('azi-call:'+id,{config:{private:true}})
    .on('broadcast',{event:'call_offer'},({payload})=>receiveOffer(payload))
