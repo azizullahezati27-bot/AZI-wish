@@ -1,21 +1,13 @@
 {
   "name": "AZI-wish",
   "short_name": "AZI-wish",
-  "description": "AZI-wish Social Network",
+  "description": "جامعه‌ای برای عشق، دوستی، همدلی و فرهنگ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#075b39",
-  "theme_color": "#075b39",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "lang": "fa",
-  "dir": "rtl",
-  "icons": [
-    {
-      "src": "file_000000007c348211847f01e8e742e3ed.png",
-      "sizes": "any",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
+  "dir": "rtl"
 }
