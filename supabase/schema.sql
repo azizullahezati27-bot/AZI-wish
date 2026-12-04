@@ -445,3 +445,29 @@ select cron.schedule(
  ) as request_id;
  $job$
 );
+
+-- Private Realtime authorization for one-to-one WebRTC call signaling.
+drop policy if exists "AZi call members can receive private broadcasts" on realtime.messages;
+create policy "AZi call members can receive private broadcasts"
+on realtime.messages for select to authenticated
+using (
+ extension='broadcast'
+ and realtime.topic() ~ '^azi-call:[0-9a-fA-F-]{36}$'
+ and exists (
+  select 1 from public.direct_conversations c
+  where c.id::text=split_part(realtime.topic(),':',2)
+    and (select auth.uid()) in (c.user_a,c.user_b)
+ )
+);
+drop policy if exists "AZi call members can send private broadcasts" on realtime.messages;
+create policy "AZi call members can send private broadcasts"
+on realtime.messages for insert to authenticated
+with check (
+ extension='broadcast'
+ and realtime.topic() ~ '^azi-call:[0-9a-fA-F-]{36}$'
+ and exists (
+  select 1 from public.direct_conversations c
+  where c.id::text=split_part(realtime.topic(),':',2)
+    and (select auth.uid()) in (c.user_a,c.user_b)
+ )
+);
