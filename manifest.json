@@ -1,0 +1,13 @@
+{
+  "name": "AZI-wish",
+  "short_name": "AZI-wish",
+  "description": "AZI-wish Social Network",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#075b39",
+  "theme_color": "#075b39",
+  "lang": "fa",
+  "dir": "rtl"
+}
