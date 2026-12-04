@@ -4,6 +4,7 @@
  const BUCKET='aziwish-private-media';
  const say=message=>{const el=$('dmStatus');if(el)el.textContent=message};
  let db=null,session=null,currentId=null,currentName='',channel=null,recorder=null,recordedChunks=[];
+ window.AZI_GET_ACTIVE_CONVERSATION=()=>({db,session,currentId});
  const escapeText=s=>String(s??'');
  const makeId=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
  const extFor=mime=>mime.includes('ogg')?'ogg':mime.includes('mp4')?'m4a':mime.includes('mpeg')?'mp3':mime.includes('png')?'png':mime.includes('webp')?'webp':mime.includes('gif')?'gif':mime.includes('video')?'mp4':mime.includes('jpeg')?'jpg':'webm';
@@ -109,6 +110,7 @@
 
  async function selectConversation(id,name){
   currentId=id;currentName=name;$('dmTitle').textContent='گفتگو با '+name;
+  window.dispatchEvent(new CustomEvent('azi-conversation-selected',{detail:{id}}));
   $('dmComposer').disabled=false;$('dmSend').disabled=false;
   ['dmRecord','dmAudioPick','dmMediaPick','dmAudioFile','dmMediaFile'].forEach(id=>{if($(id))$(id).disabled=false});
   if(channel){await db.removeChannel(channel);channel=null}
