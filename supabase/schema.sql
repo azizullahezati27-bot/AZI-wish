@@ -205,37 +205,37 @@ alter table public.direct_message_hides enable row level security;
 
 drop policy if exists "Members read their direct conversations" on public.direct_conversations;
 create policy "Members read their direct conversations" on public.direct_conversations
-for select to authenticated using (auth.uid() in (user_a,user_b));
+for select to authenticated using ((select auth.uid()) in (user_a,user_b));
 
 drop policy if exists "Members read visible direct messages" on public.direct_messages;
 create policy "Members read visible direct messages" on public.direct_messages
 for select to authenticated using (
   exists(select 1 from public.direct_conversations c
-    where c.id=conversation_id and auth.uid() in (c.user_a,c.user_b))
+    where c.id=conversation_id and (select auth.uid()) in (c.user_a,c.user_b))
   and not exists(select 1 from public.direct_message_hides h
-    where h.message_id=id and h.user_id=auth.uid())
+    where h.message_id=id and h.user_id=(select auth.uid()))
 );
 
 drop policy if exists "Members send direct messages as themselves" on public.direct_messages;
 create policy "Members send direct messages as themselves" on public.direct_messages
 for insert to authenticated with check (
-  sender_id=auth.uid()
+  sender_id=(select auth.uid())
   and deleted_for_everyone_at is null
   and exists(select 1 from public.direct_conversations c
-    where c.id=conversation_id and auth.uid() in (c.user_a,c.user_b))
+    where c.id=conversation_id and (select auth.uid()) in (c.user_a,c.user_b))
 );
 
 drop policy if exists "Users read their own message hides" on public.direct_message_hides;
 create policy "Users read their own message hides" on public.direct_message_hides
-for select to authenticated using (user_id=auth.uid());
+for select to authenticated using (user_id=(select auth.uid()));
 
 drop policy if exists "Users hide messages for themselves" on public.direct_message_hides;
 create policy "Users hide messages for themselves" on public.direct_message_hides
 for insert to authenticated with check (
-  user_id=auth.uid()
+  user_id=(select auth.uid())
   and exists(select 1 from public.direct_messages m
     join public.direct_conversations c on c.id=m.conversation_id
-    where m.id=message_id and auth.uid() in (c.user_a,c.user_b))
+    where m.id=message_id and (select auth.uid()) in (c.user_a,c.user_b))
 );
 
 create or replace function public.open_direct_conversation(target_user uuid)
@@ -347,7 +347,7 @@ alter table public.direct_message_media add constraint direct_message_media_expi
 alter table public.direct_message_media enable row level security;
 drop policy if exists "Conversation members read media metadata" on public.direct_message_media;
 create policy "Conversation members read media metadata" on public.direct_message_media for select to authenticated using (
- exists(select 1 from public.direct_conversations c where c.id=conversation_id and auth.uid() in (c.user_a,c.user_b))
+ exists(select 1 from public.direct_conversations c where c.id=conversation_id and (select auth.uid()) in (c.user_a,c.user_b))
 );
 drop policy if exists "Conversation members upload own media metadata" on public.direct_message_media;
 create policy "Conversation members upload own media metadata" on public.direct_message_media for insert to authenticated with check (
@@ -385,15 +385,15 @@ values ('aziwish-private-media','aziwish-private-media',false,26214400,
 on conflict (id) do update set public=false,file_size_limit=excluded.file_size_limit,allowed_mime_types=excluded.allowed_mime_types;
 drop policy if exists "DM members upload into their conversation folder" on storage.objects;
 create policy "DM members upload into their conversation folder" on storage.objects for insert to authenticated with check (
- bucket_id='aziwish-private-media' and exists(select 1 from public.direct_conversations c where c.id::text=(storage.foldername(name))[1] and auth.uid() in (c.user_a,c.user_b))
+ bucket_id='aziwish-private-media' and exists(select 1 from public.direct_conversations c where c.id::text=(storage.foldername(name))[1] and (select auth.uid()) in (c.user_a,c.user_b))
 );
 drop policy if exists "DM members read their conversation media" on storage.objects;
 create policy "DM members read their conversation media" on storage.objects for select to authenticated using (
- bucket_id='aziwish-private-media' and exists(select 1 from public.direct_conversations c where c.id::text=(storage.foldername(name))[1] and auth.uid() in (c.user_a,c.user_b))
+ bucket_id='aziwish-private-media' and exists(select 1 from public.direct_conversations c where c.id::text=(storage.foldername(name))[1] and (select auth.uid()) in (c.user_a,c.user_b))
 );
 drop policy if exists "DM members remove media in their conversation" on storage.objects;
 create policy "DM members remove media in their conversation" on storage.objects for delete to authenticated using (
- bucket_id='aziwish-private-media' and exists(select 1 from public.direct_conversations c where c.id::text=(storage.foldername(name))[1] and auth.uid() in (c.user_a,c.user_b))
+ bucket_id='aziwish-private-media' and exists(select 1 from public.direct_conversations c where c.id::text=(storage.foldername(name))[1] and (select auth.uid()) in (c.user_a,c.user_b))
 );
 do $$ begin
  if exists(select 1 from pg_publication where pubname='supabase_realtime')
@@ -401,3 +401,47 @@ do $$ begin
   alter publication supabase_realtime add table public.direct_message_media;
  end if;
 end $$;
+
+
+-- Automated cleanup for expired private media using Supabase Vault, pg_cron and pg_net.
+create extension if not exists pg_cron;
+create extension if not exists pg_net;
+do $$
+begin
+ if not exists(select 1 from vault.decrypted_secrets where name='aziwish_media_cleanup_token') then
+  perform vault.create_secret(encode(gen_random_bytes(32),'hex'),'aziwish_media_cleanup_token','AZi Wish private media cleanup authentication token');
+ end if;
+end $$;
+create or replace function public.get_aziwish_media_cleanup_token()
+returns text language sql security definer set search_path = ''
+as $$
+ select decrypted_secret from vault.decrypted_secrets where name='aziwish_media_cleanup_token' limit 1;
+$$;
+revoke all on function public.get_aziwish_media_cleanup_token() from public,anon,authenticated;
+grant execute on function public.get_aziwish_media_cleanup_token() to service_role;
+revoke all on function public.open_direct_conversation(uuid) from public,anon;
+revoke all on function public.hide_direct_message(uuid) from public,anon;
+revoke all on function public.delete_direct_message_for_everyone(uuid) from public,anon;
+revoke all on function public.register_direct_media_play(uuid) from public,anon;
+revoke all on function public.handle_new_user() from public,anon,authenticated;
+revoke all on function public.rls_auto_enable() from public,anon,authenticated;
+grant execute on function public.open_direct_conversation(uuid) to authenticated;
+grant execute on function public.hide_direct_message(uuid) to authenticated;
+grant execute on function public.delete_direct_message_for_everyone(uuid) to authenticated;
+grant execute on function public.register_direct_media_play(uuid) to authenticated;
+select cron.schedule(
+ 'aziwish-media-cleanup-every-10-seconds',
+ '10 seconds',
+ $job$
+ select net.http_post(
+  url := 'https://vwapnekvffclveogeqkm.supabase.co/functions/v1/aziwish-media-cleanup',
+  headers := jsonb_build_object(
+   'Content-Type','application/json',
+   'apikey','sb_publishable_lrsWM95rZcWpuq1hN7a_wQ_pcQIObTV',
+   'x-aziwish-cleanup-token',(select decrypted_secret from vault.decrypted_secrets where name='aziwish_media_cleanup_token')
+  ),
+  body := jsonb_build_object('source','pg_cron'),
+  timeout_milliseconds := 10000
+ ) as request_id;
+ $job$
+);
