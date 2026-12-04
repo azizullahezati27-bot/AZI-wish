@@ -172,7 +172,7 @@ function setPhoneMode(next){
 async function sendPhoneCode(){
  if(!client){message('اتصال Supabase هنوز تنظیم نشده است.','error');return}
  const phone=$('phone').value.trim();
- if(!/^\\+[1-9]\\d{7,14}$/.test(phone)){message('شماره را با پیش‌شماره کشور وارد کنید؛ مانند +937XXXXXXXX.','error');return}
+ if(!/^\+[1-9]\d{7,14}$/.test(phone)){message('شماره را با پیش‌شماره کشور وارد کنید؛ مانند +937XXXXXXXX.','error');return}
  $('sendPhoneOtp').disabled=true;
  try{
   const {error}=await client.auth.signInWithOtp({phone,options:{shouldCreateUser:phoneMode==='signup'}});
@@ -186,7 +186,7 @@ async function sendPhoneCode(){
 async function verifyPhoneCode(){
  if(!client||!pendingPhone){message('ابتدا شماره موبایل را ثبت و کد را درخواست کنید.','error');return}
  const token=$('phoneOtp').value.trim();
- if(!/^\\d{6}$/.test(token)){message('کد تأیید باید شش رقم باشد.','error');return}
+ if(!/^\d{6}$/.test(token)){message('کد تأیید باید شش رقم باشد.','error');return}
  $('verifyPhoneOtp').disabled=true;
  try{
   const {data,error}=await client.auth.verifyOtp({phone:pendingPhone,token,type:'sms'});
