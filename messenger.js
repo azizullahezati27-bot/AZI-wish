@@ -95,6 +95,7 @@
   const box=$('dmInbox');box.replaceChildren();
   const {data,error}=await db.from('direct_conversations').select('id,user_a,user_b,created_at').or('user_a.eq.'+session.user.id+',user_b.eq.'+session.user.id).order('created_at',{ascending:false}).limit(40);
   if(error){say('گرفتن فهرست گفتگوها ممکن نشد: '+error.message);return}
+  window.dispatchEvent(new CustomEvent('azi-conversations-loaded',{detail:{ids:(data||[]).map(c=>c.id)}}));
   if(!data?.length){box.textContent='هنوز گفتگوی خصوصی ندارید.';return}
   const otherIds=data.map(c=>c.user_a===session.user.id?c.user_b:c.user_a);
   const p=await db.from('profiles').select('id,username,display_name').in('id',otherIds);
