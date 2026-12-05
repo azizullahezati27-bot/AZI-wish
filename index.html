@@ -113,13 +113,16 @@ footer a{color:#e2bd78}
 .section h2{font-size:clamp(20px,2.5vw,23px)}
 nav a{border-color:rgba(205,224,242,.34)}
 @media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style><style id="azi-splash-style">
+#azi-splash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#071321;color:#eaf2fa;opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease}#azi-splash .letter{font:800 clamp(88px,22vw,132px)/1 Arial,sans-serif;color:#eaf2fa;letter-spacing:0;text-shadow:0 8px 30px rgba(183,211,237,.16)}#azi-splash .loader{width:34px;height:34px;border:3px solid rgba(220,235,248,.18);border-top-color:#b9d4ec;border-radius:50%;animation:azi-spin .8s linear infinite}#azi-splash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}@keyframes azi-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#azi-splash .loader{animation:none;border-color:#b9d4ec}}
 </style><style id="azi-auth-gate">html{visibility:hidden}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
 <script src="./auth-guard.js"></script>
 </head>
 <body>
-<header><div class="brand" aria-label="AZi Wish">AZi<small>W I S H</small></div><p>یک جهان، هزاران امکان</p><a class="action" href="./auth.html">ورود / ثبت‌نام</a></header>
+<div id="azi-splash" role="status" aria-label="در حال آماده‌سازی برنامه"><span class="letter">A</span><span class="loader" aria-hidden="true"></span></div>
+<header><div class="brand" aria-label="Azi Wish">Azi<small>W I S H</small></div><p>یک جهان، هزاران امکان</p><a class="action" href="./auth.html">ورود / ثبت‌نام</a></header>
 <nav class="section-nav" aria-label="ناوبری اصلی"><a href="./profile.html">پروفایل من</a><a href="./auth.html">حساب کاربری</a><a href="./contacts.html">مخاطبین</a><a href="./friends.html">دوستان و آشنایی</a><a href="./index.html">خانه</a><a href="./messages.html">پیام‌رسان</a><a href="./community.html">صفحه مجازی</a><a href="./culture.html">فرهنگ</a><a href="./market.html">بازار</a><a href="./students.html">دانشجویان</a></nav>
 <main>
 <section class="welcome glass" id="home"><h1>به دنیای <span style="color:#c91542">AZi Wish</span> خوش آمدید</h1><p>فضایی برای خیال، فرهنگ، خانواده، دوستی، دانش و همکاری.</p></section>
@@ -314,4 +317,4 @@ document.getElementById('shareLocationBtn').addEventListener('click',()=>{
  },()=>{out.textContent='اجازه مکان داده نشد یا دریافت مکان ممکن نشد.';},{enableHighAccuracy:true,timeout:10000});
 });
 </script>
-<script src="./language.js?v=20261205-6"></script></body></html>
+<script src="./language.js?v=20261205-6"></script><script>(function(){const s=document.getElementById("azi-splash");if(!s)return;function hide(){setTimeout(()=>{s.classList.add("is-hidden");setTimeout(()=>s.remove(),400)},350)}if(document.documentElement.getAttribute("data-auth-check")==="pending")document.addEventListener("azi:auth-ready",hide,{once:true});else hide()})();</script></body></html>
