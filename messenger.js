@@ -30,6 +30,17 @@
   $('dmMessages').append(wrap);
  }
 
+ async function deleteMedia(media){
+  if(media.sender_id!==session?.user?.id)return;
+  if(!confirm('این رسانه برای هر دو طرف حذف شود؟'))return;
+  const {error:storageError}=await db.storage.from(BUCKET).remove([media.object_path]);
+  if(storageError){say('حذف فایل ناموفق بود: '+storageError.message);return}
+  const {error:rowError}=await db.from('direct_message_media').delete().eq('id',media.id).eq('sender_id',session.user.id);
+  if(rowError){say('فایل حذف شد، اما ثبت حذف در گفتگو ناموفق بود: '+rowError.message);return}
+  say('رسانه برای هر دو طرف حذف شد.');
+  await loadMessages();
+ }
+
  async function addMediaRows(){
   const {data,error}=await db.from('direct_message_media')
    .select('id,conversation_id,sender_id,media_kind,object_path,content_type,original_name,play_count,delete_after,fallback_delete_at,created_at')
@@ -87,6 +98,10 @@
     }else{
      const video=document.createElement('video');video.src=urlData.signedUrl;video.controls=true;video.playsInline=true;video.style.cssText='display:block;width:100%;max-height:360px;border-radius:10px';card.append(video);
     }
+   }
+   if(media.sender_id===session.user.id){
+    const remove=document.createElement('button');remove.type='button';remove.className='outline';remove.textContent='حذف رسانه برای همه';
+    remove.onclick=()=>deleteMedia(media);remove.style.marginTop='8px';card.append(remove);
    }
    $('dmMessages').append(card);
   }
