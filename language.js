@@ -65,11 +65,198 @@ Object.assign(dictionaries.en,{"دوستان":"Friends","دوستان و آشن�
 Object.assign(dictionaries.ps,{"دوستان":"ملګري","دوستان و آشنایی":"ملګري او پېژندګلوي","کاربران را پیدا کنید، درخواست دوستی بفرستید و نمایش اطلاعات شخصی خود را مدیریت کنید.":"کارنان ومومئ، د ملګرتیا غوښتنې ولېږئ او د خپلو شخصي معلوماتو د لیدلو اجازه تنظیم کړئ.","جستجوی کاربران":"د کارنانو لټون","نام، نام کاربری یا ایمیل دقیق را وارد کنید. ایمیل شما و دیگران در نتایج نمایش داده نمی‌شود.":"نوم، کارن‌نوم یا بشپړ برېښنالیک ولیکئ. برېښنالیکونه د لټون په پایلو کې نه ښکاري.","نام، نام کاربری یا ایمیل":"نوم، کارن‌نوم یا برېښنالیک","جستجو":"لټون","درخواست‌های دریافتی":"ترلاسه شوې غوښتنې","درخواست‌ها را قبول یا رد کنید.":"غوښتنې ومنئ یا رد یې کړئ.","درخواست دریافتی ندارید.":"تاسو کومه ترلاسه شوې غوښتنه نه لرئ.","درخواست‌های فرستاده‌شده":"لېږل شوې غوښتنې","درخواست فرستاده‌شده ندارید.":"تاسو کومه لېږل شوې غوښتنه نه لرئ.","دوستان من":"زما ملګري","هنوز دوستی ثبت نشده است.":"تر اوسه مو ملګري نه دي ثبت کړي.","کاربران مسدودشده":"بلاک شوي کارنان","کاربری را مسدود نکرده‌اید.":"تاسو هېڅوک نه دي بلاک کړي.","اطلاعات شخصی و حریم خصوصی":"شخصي معلومات او محرمیت","همه موارد اختیاری‌اند. حالت پیش‌فرض هر مورد «فقط خودم» است. برای هر اطلاعات جداگانه انتخاب کنید چه کسانی آن را ببینند.":"ټول معلومات اختیاري دي. د هرې برخې اصلي حالت «یوازې زه» دی. د هر معلوماتو لپاره جلا وټاکئ چې څوک یې لیدلی شي.","تحصیلات":"زده کړې","کار و حرفه":"دنده او مسلک","محل زندگی":"د اوسېدو ځای","اطلاعات خانواده":"د کورنۍ معلومات","وضعیت تأهل":"مدني حالت","درباره من":"زما په اړه","نمایش برای":"چا ته ښکاري","فقط خودم":"یوازې زه","همه کاربران":"ټول کارنان","ذخیره اطلاعات و تنظیمات":"معلومات او تنظیمات خوندي کړئ","مکتب، دانشگاه، رشته…":"ښوونځی، پوهنتون، څانګه…","شغل یا تخصص…":"دنده یا تخصص…","شهر یا منطقه؛ آدرس دقیق ننویسید":"ښار یا سیمه؛ بشپړه پته مه لیکئ","اطلاعاتی که مایل به اشتراک آن هستید":"هغه معلومات چې شریکول یې غواړئ","معرفی کوتاه اختیاری":"اختیاري لنډه پېژندنه","انتخاب نشده":"نه دی ټاکل شوی","مجرد":"مجرد","متأهل":"واده شوی","نامزد":"کوژدن","ترجیح می‌دهم نگویم":"نه غواړم ووایم","حداقل سه نویسه وارد کنید.":"لږ تر لږه ۳ توري ولیکئ.","در حال جستجو…":"لټون روان دی…","کاربری پیدا نشد.":"کارن ونه موندل شو.","نتیجه پیدا شد.":"پایلې وموندل شوې.","درخواست دوستی":"د ملګرتیا غوښتنه","درخواست فرستاده شده":"غوښتنه لېږل شوې","قبول درخواست":"غوښتنه ومنئ","رد":"ردول","دوست شما":"ستاسو ملګری","اطلاعات مجاز":"د شریکولو اجازه لرونکي معلومات","پیام":"پیغام","مسدود":"بلاک","درخواست دوستی ارسال شد.":"د ملګرتیا غوښتنه ولېږل شوه.","درخواست قبلاً فرستاده شده است.":"غوښتنه مخکې لېږل شوې ده.","این کاربر از قبل در فهرست دوستان شماست.":"دا کارن له مخکې ستاسو ملګری دی.","درخواست دوطرفه بود؛ اکنون دوست هستید.":"تاسو دواړو غوښتنې لېږلې وې؛ اوس ملګري یاست.","ارسال درخواست ناموفق بود:":"د غوښتنې لېږل بریالي نه شول:","جستجو انجام نشد:":"لټون بریالی نه شو:","درخواست پیدا نشد.":"غوښتنه ونه موندل شوه.","پاسخ به درخواست ناموفق بود:":"غوښتنې ته ځواب ورکول بریالي نه شول:","این کاربر مسدود شود؟ درخواست‌ها و نمایش اطلاعات بین شما بسته می‌شود.":"دا کارن بلاک شي؟ ستاسو ترمنځ غوښتنې او د معلوماتو لیدل محدودېږي.","مسدودسازی انجام نشد:":"بلاک کول بریالي نه شول:","کاربر مسدود شد.":"کارن بلاک شو.","رفع مسدودیت":"له بلاک څخه ایستل","رفع مسدودیت انجام نشد:":"له بلاک څخه ایستل بریالي نه شول:","دریافت اطلاعات ممکن نشد.":"معلومات ترلاسه نه شول.","این کاربر هنوز اطلاعاتی برای نمایش ثبت نکرده یا اجازه نمایش نداده است.":"دې کارن لا د ښودلو لپاره معلومات نه دي ثبت کړي یا یې د ښودلو اجازه نه ده ورکړې.","دریافت فهرست دوستان ناموفق بود:":"د ملګرو لېست ترلاسه نه شو:","فهرست مسدودشده‌ها دریافت نشد:":"د بلاک شویو کارنانو لېست ترلاسه نه شو:","اطلاعات کاربران دریافت نشد.":"د کارنانو معلومات ترلاسه نه شول.","در حال دریافت…":"ترلاسه کېږي…","دریافت اطلاعات شخصی ممکن نشد:":"شخصي معلومات ترلاسه نه شول:","ذخیره ناموفق بود:":"خوندي کول بریالي نه شول:","اطلاعات و سطح دسترسی با موفقیت ذخیره شد.":"معلومات او د لیدلو اجازې خوندي شوې.","تنظیمات اتصال پیدا نشد.":"د نښلېدو تنظیمات ونه موندل شول.","بررسی حساب ناموفق بود.":"د حساب کتنه بریالۍ نه شوه.","برای استفاده از این بخش وارد حساب شوید.":"د دې برخې د کارولو لپاره خپل حساب ته ننوځئ.","خانه":"کورپاڼه","پروفایل من":"زما پېژند","مخاطبین":"اړیکې","پیام‌رسان":"پیغامونه","صفحه مجازی":"مجازی پاڼه"});
 Object.assign(dictionaries.uz,{"دوستان":"Do‘stlar","دوستان و آشنایی":"Do‘stlar va tanishuv","کاربران را پیدا کنید، درخواست دوستی بفرستید و نمایش اطلاعات شخصی خود را مدیریت کنید.":"Foydalanuvchilarni toping, do‘stlik so‘rovi yuboring va shaxsiy ma’lumotlaringiz ko‘rinishini boshqaring.","جستجوی کاربران":"Foydalanuvchilarni qidirish","نام، نام کاربری یا ایمیل دقیق را وارد کنید. ایمیل شما و دیگران در نتایج نمایش داده نمی‌شود.":"Ism, foydalanuvchi nomi yoki aniq emailni kiriting. Email manzillar qidiruv natijalarida ko‘rsatilmaydi.","نام، نام کاربری یا ایمیل":"Ism, foydalanuvchi nomi yoki email","جستجو":"Qidirish","درخواست‌های دریافتی":"Kelgan so‘rovlar","درخواست‌ها را قبول یا رد کنید.":"So‘rovlarni qabul qiling yoki rad eting.","درخواست دریافتی ندارید.":"Kelgan so‘rovlar yo‘q.","درخواست‌های فرستاده‌شده":"Yuborilgan so‘rovlar","درخواست فرستاده‌شده ندارید.":"Yuborilgan so‘rovlar yo‘q.","دوستان من":"Do‘stlarim","هنوز دوستی ثبت نشده است.":"Hali do‘stlar yo‘q.","کاربران مسدودشده":"Bloklangan foydalanuvchilar","کاربری را مسدود نکرده‌اید.":"Hech kimni bloklamagansiz.","اطلاعات شخصی و حریم خصوصی":"Shaxsiy ma’lumotlar va maxfiylik","همه موارد اختیاری‌اند. حالت پیش‌فرض هر مورد «فقط خودم» است. برای هر اطلاعات جداگانه انتخاب کنید چه کسانی آن را ببینند.":"Barcha maydonlar ixtiyoriy. Har bir maydon sukut bo‘yicha «Faqat men» holatida. Har bir ma’lumotni kim ko‘rishini alohida tanlang.","تحصیلات":"Ta’lim","کار و حرفه":"Ish va kasb","محل زندگی":"Yashash joyi","اطلاعات خانواده":"Oila haqida ma’lumot","وضعیت تأهل":"Oilaviy holat","درباره من":"Men haqimda","نمایش برای":"Kimga ko‘rinadi","فقط خودم":"Faqat men","همه کاربران":"Barcha foydalanuvchilar","ذخیره اطلاعات و تنظیمات":"Ma’lumotlar va sozlamalarni saqlash","مکتب، دانشگاه، رشته…":"Maktab, universitet, yo‘nalish…","شغل یا تخصص…":"Kasb yoki mutaxassislik…","شهر یا منطقه؛ آدرس دقیق ننویسید":"Shahar yoki hudud; aniq manzilni yozmang","اطلاعاتی که مایل به اشتراک آن هستید":"Ulashmoqchi bo‘lgan ma’lumot","معرفی کوتاه اختیاری":"Ixtiyoriy qisqa tanishtiruv","انتخاب نشده":"Tanlanmagan","مجرد":"Bo‘ydoq / turmush qurmagan","متأهل":"Turmush qurgan","نامزد":"Unashtirilgan","ترجیح می‌دهم نگویم":"Aytmaslikni afzal ko‘raman","حداقل سه نویسه وارد کنید.":"Kamida 3 ta belgi kiriting.","در حال جستجو…":"Qidirilmoqda…","کاربری پیدا نشد.":"Foydalanuvchi topilmadi.","نتیجه پیدا شد.":"ta natija topildi.","درخواست دوستی":"Do‘stlik so‘rovi","درخواست فرستاده شده":"So‘rov yuborildi","قبول درخواست":"So‘rovni qabul qilish","رد":"Rad etish","دوست شما":"Do‘stingiz","اطلاعات مجاز":"Ruxsat berilgan ma’lumotlar","پیام":"Xabar","مسدود":"Bloklash","درخواست دوستی ارسال شد.":"Do‘stlik so‘rovi yuborildi.","درخواست قبلاً فرستاده شده است.":"So‘rov avval yuborilgan.","این کاربر از قبل در فهرست دوستان شماست.":"Bu foydalanuvchi allaqachon do‘stingiz.","درخواست دوطرفه بود؛ اکنون دوست هستید.":"Ikkalangiz ham so‘rov yuborgansiz; endi do‘stsiz.","ارسال درخواست ناموفق بود:":"So‘rov yuborilmadi:","جستجو انجام نشد:":"Qidiruv amalga oshmadi:","درخواست پیدا نشد.":"So‘rov topilmadi.","پاسخ به درخواست ناموفق بود:":"So‘rovga javob berilmadi:","این کاربر مسدود شود؟ درخواست‌ها و نمایش اطلاعات بین شما بسته می‌شود.":"Bu foydalanuvchi bloklansinmi? O‘rtangizdagi so‘rovlar va ma’lumot ko‘rinishi cheklanadi.","مسدودسازی انجام نشد:":"Bloklab bo‘lmadi:","کاربر مسدود شد.":"Foydalanuvchi bloklandi.","رفع مسدودیت":"Blokdan chiqarish","رفع مسدودیت انجام نشد:":"Blokdan chiqarib bo‘lmadi:","دریافت اطلاعات ممکن نشد.":"Ma’lumotni olib bo‘lmadi.","این کاربر هنوز اطلاعاتی برای نمایش ثبت نکرده یا اجازه نمایش نداده است.":"Bu foydalanuvchi hali ko‘rsatish uchun ma’lumot kiritmagan yoki ko‘rsatishga ruxsat bermagan.","دریافت فهرست دوستان ناموفق بود:":"Do‘stlar ro‘yxatini olib bo‘lmadi:","فهرست مسدودشده‌ها دریافت نشد:":"Bloklanganlar ro‘yxatini olib bo‘lmadi:","اطلاعات کاربران دریافت نشد.":"Foydalanuvchi ma’lumotlarini olib bo‘lmadi.","در حال دریافت…":"Yuklanmoqda…","دریافت اطلاعات شخصی ممکن نشد:":"Shaxsiy ma’lumotlarni olib bo‘lmadi:","ذخیره ناموفق بود:":"Saqlash amalga oshmadi:","اطلاعات و سطح دسترسی با موفقیت ذخیره شد.":"Ma’lumotlar va ko‘rinish sozlamalari saqlandi.","تنظیمات اتصال پیدا نشد.":"Ulanish sozlamalari topilmadi.","بررسی حساب ناموفق بود.":"Hisobni tekshirib bo‘lmadi.","برای استفاده از این بخش وارد حساب شوید.":"Bu bo‘limdan foydalanish uchun tizimga kiring.","خانه":"Bosh sahifa","پروفایل من":"Mening profilim","مخاطبین":"Kontaktlar","پیام‌رسان":"Xabarlar","صفحه مجازی":"Ijtimoiy sahifa"});
 
-const original=new WeakMap();let lang='fa';
-function translate(root=document){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=walker.nextNode())){if(n.parentElement?.closest('script,style,textarea,pre,code,[data-no-translate]'))continue;if(!original.has(n))original.set(n,n.nodeValue);const raw=original.get(n),trim=raw.trim(),dict=dictionaries[lang]||{};let translated=dict[trim];if(translated!==undefined)n.nodeValue=raw.replace(trim,translated);else{let out=raw;for(const key of Object.keys(dict).sort((a,b)=>b.length-a.length)){if(key&&out.includes(key))out=out.split(key).join(dict[key]);}n.nodeValue=out;}}root.querySelectorAll?.('[placeholder]').forEach(el=>{if(!el.dataset.originalPlaceholder)el.dataset.originalPlaceholder=el.placeholder;el.placeholder=dictionaries[lang]?.[el.dataset.originalPlaceholder]||el.dataset.originalPlaceholder});root.querySelectorAll?.('[title],[aria-label]').forEach(el=>{for(const attr of ['title','aria-label'])if(el.hasAttribute(attr)){const key='original'+attr.replace(/-([a-z])/g,(_,c)=>c.toUpperCase());if(!el.dataset[key])el.dataset[key]=el.getAttribute(attr);el.setAttribute(attr,dictionaries[lang]?.[el.dataset[key]]||el.dataset[key]);}});}
-function setLanguage(value){lang=value;document.documentElement.lang=value==='fa'?'fa':value;document.documentElement.dir=(value==='uz'||value==='en')?'ltr':'rtl';translate();try{localStorage.setItem('aziwish-language',value)}catch{}}
-function mountFounderCredit(){if(document.getElementById('azi-founder-credit'))return;const footer=document.createElement('footer');footer.id='azi-founder-credit';footer.className='azi-founder-credit';const label=document.createElement('span');label.textContent='بنیان‌گذار AZi Wish';const email=document.createElement('a');email.href='mailto:azizullahezati27@gmail.com';email.textContent='azizullahezati27@gmail.com';footer.append(label,document.createTextNode(' · '),email);document.body.append(footer)}
-function mount(){if(!document.getElementById('azi-language-style')){const style=document.createElement('style');style.id='azi-language-style';style.textContent='.language-picker{display:inline-flex;align-items:center;gap:6px;margin:5px 8px;color:inherit;font-size:12px;white-space:nowrap}.language-picker select{background:rgba(12,32,50,.94);color:#f3ead8;border:1px solid rgba(204,224,244,.48);border-radius:9px;padding:6px 8px;font:inherit;max-width:130px}.azi-founder-credit{display:block;text-align:center;margin:24px auto 12px;padding:8px 12px;color:#9aabba;font-size:10px;line-height:1.5;opacity:.82}.azi-founder-credit a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(217,184,117,.45)}';document.head.append(style)}let host=document.querySelector('.section-nav')||document.querySelector('nav')||document.querySelector('header.top')||document.querySelector('.brand-head')||document.querySelector('header');if(!host)return;const wrap=document.createElement('label');wrap.className='language-picker';wrap.textContent='زبان ';const select=document.createElement('select');select.setAttribute('aria-label','Language');select.innerHTML='<option value="en">English</option><option value="ps">پښتو</option><option value="fa">دری</option><option value="uz">O‘zbekcha</option>';try{select.value=localStorage.getItem('aziwish-language')||'fa'}catch{}lang=select.value;select.addEventListener('change',()=>setLanguage(select.value));wrap.append(select);host.append(wrap);setLanguage(lang);mountFounderCredit();}
+
+// AZi Wish global multilingual engine.
+// UI strings are translated only; user posts, comments, messages and profile content remain in their original language.
+const languageOptions=[
+ {code:'fa',name:'فارسی / دری',dir:'rtl'},
+ {code:'en',name:'English',dir:'ltr'},
+ {code:'ps',name:'پښتو',dir:'rtl'},
+ {code:'uz',name:'O‘zbekcha',dir:'ltr'},
+ {code:'ur',name:'اردو',dir:'rtl'},
+ {code:'tr',name:'Türkçe',dir:'ltr'},
+ {code:'ar',name:'العربية',dir:'rtl'},
+ {code:'hi',name:'हिन्दी',dir:'ltr'},
+ {code:'bn',name:'বাংলা',dir:'ltr'},
+ {code:'zh-CN',name:'中文',dir:'ltr'},
+ {code:'ru',name:'Русский',dir:'ltr'},
+ {code:'fr',name:'Français',dir:'ltr'},
+ {code:'es',name:'Español',dir:'ltr'},
+ {code:'pt',name:'Português',dir:'ltr'},
+ {code:'de',name:'Deutsch',dir:'ltr'},
+ {code:'it',name:'Italiano',dir:'ltr'},
+ {code:'ja',name:'日本語',dir:'ltr'},
+ {code:'ko',name:'한국어',dir:'ltr'},
+ {code:'id',name:'Bahasa Indonesia',dir:'ltr'},
+ {code:'sw',name:'Kiswahili',dir:'ltr'}
+];
+const sourceText=new WeakMap(),renderedText=new WeakMap(),sourceAttrs=new WeakMap(),renderedAttrs=new WeakMap();
+const cacheKey='aziwish-translation-cache-v2';
+let translationCache={};
+try{translationCache=JSON.parse(localStorage.getItem(cacheKey)||'{}')||{}}catch{}
+let lang='fa',languageVersion=0,queue=[],queued=new WeakSet(),flushTimer=null;
+const persianPattern=/[\u0600-\u06FF]/;
+const excludedText='script,style,textarea,input,select,option,pre,code,[contenteditable="true"],[data-no-translate],.post > p,.post > strong,.post-comment,.comment-thread p,.post-translation,.friend-person,.friend-detail,.poetry-verse,.poetry-author,.message-body,.chat-message,.user-content';
+function activeDictionary(){return dictionaries[lang]||{}}
+function getOriginalText(node){
+ const current=node.nodeValue,rendered=renderedText.get(node);
+ if(rendered!==undefined&&current!==rendered)sourceText.set(node,current);
+ if(!sourceText.has(node))sourceText.set(node,current);
+ return sourceText.get(node);
+}
+function localTranslation(text){
+ const dict=activeDictionary();
+ if(Object.prototype.hasOwnProperty.call(dict,text))return dict[text];
+ let out=text;
+ for(const key of Object.keys(dict).sort((a,b)=>b.length-a.length)){
+  if(key&&out.includes(key))out=out.split(key).join(dict[key]);
+ }
+ return out!==text?out:null;
+}
+function cacheTranslation(key,value){
+ translationCache[key]=value;
+ const keys=Object.keys(translationCache);
+ if(keys.length>1800)for(const old of keys.slice(0,keys.length-1500))delete translationCache[old];
+ try{localStorage.setItem(cacheKey,JSON.stringify(translationCache))}catch{}
+}
+function setNodeTranslation(node,source,value,version){
+ if(version!==languageVersion||!node.isConnected)return;
+ if(getOriginalText(node)!==source)return;
+ renderedText.set(node,value);
+ if(node.nodeValue!==value)node.nodeValue=value;
+}
+async function requestTranslations(items,target,version){
+ const pending=items.filter(x=>!translationCache[target+'|'+x.source]);
+ if(!pending.length)return;
+ const qs=new URLSearchParams({client:'gtx',sl:'fa',tl:target,dt:'t'});
+ pending.forEach(x=>qs.append('q',x.source));
+ try{
+  const response=await fetch('https://translate.googleapis.com/translate_a/single?'+qs.toString(),{method:'GET',mode:'cors',credentials:'omit'});
+  if(!response.ok)throw new Error('translation service unavailable');
+  const data=await response.json();
+  let results=[];
+  if(pending.length===1&&Array.isArray(data?.[0]))results=[data[0].map(x=>x?.[0]||'').join('')];
+  else if(Array.isArray(data?.[0])&&data[0].length===pending.length&&data[0].every(x=>Array.isArray(x)))results=data[0].map(x=>x.map(y=>y?.[0]||'').join(''));
+  else if(Array.isArray(data)&&data.length===pending.length&&data.every(x=>Array.isArray(x?.[0])))results=data.map(x=>x[0].map(y=>y?.[0]||'').join(''));
+  if(results.length!==pending.length)throw new Error('unexpected translation response');
+  pending.forEach((item,index)=>cacheTranslation(target+'|'+item.source,results[index]||item.source));
+ }catch(error){
+  // Keep the interface usable offline; English dictionary is the fallback when available.
+  pending.forEach(item=>cacheTranslation(target+'|'+item.source,dictionaries.en?.[item.source]||item.source));
+ }
+ if(version!==languageVersion)return;
+ items.forEach(item=>{
+  const translated=translationCache[target+'|'+item.source];
+  if(translated)setNodeTranslation(item.node,item.source,translated,version);
+ });
+}
+function queueText(node,source){
+ if(!source||!persianPattern.test(source)||lang==='fa')return;
+ const exact=localTranslation(source);
+ if(exact){setNodeTranslation(node,source,exact,languageVersion);return}
+ const cached=translationCache[lang+'|'+source];
+ if(cached){setNodeTranslation(node,source,cached,languageVersion);return}
+ if(queued.has(node))return;
+ queued.add(node);queue.push({node,source});
+ if(!flushTimer)flushTimer=setTimeout(flushQueue,80);
+}
+async function flushQueue(){
+ flushTimer=null;
+ const batch=queue.splice(0,24);batch.forEach(x=>queued.delete(x.node));
+ if(!batch.length)return;
+ const version=languageVersion,target=lang;
+ await requestTranslations(batch,target,version);
+ if(queue.length&&!flushTimer)flushTimer=setTimeout(flushQueue,80);
+}
+function translateTextNode(node){
+ if(!node.parentElement||node.parentElement.closest(excludedText))return;
+ const source=getOriginalText(node);
+ if(lang==='fa'){renderedText.set(node,source);if(node.nodeValue!==source)node.nodeValue=source;return}
+ queueText(node,source);
+}
+function translateAttributes(root){
+ const dict=activeDictionary();
+ root.querySelectorAll?.('[placeholder],[title],[aria-label]').forEach(el=>{
+  let originals=sourceAttrs.get(el);if(!originals){originals={};sourceAttrs.set(el,originals)}
+  let rendered=renderedAttrs.get(el);if(!rendered){rendered={};renderedAttrs.set(el,rendered)}
+  ['placeholder','title','aria-label'].forEach(attr=>{
+   if(!el.hasAttribute(attr))return;
+   const current=el.getAttribute(attr);
+   if(rendered[attr]!==undefined&&current!==rendered[attr])originals[attr]=current;
+   if(originals[attr]===undefined)originals[attr]=current;
+   const source=originals[attr];
+   if(lang==='fa'){el.setAttribute(attr,source);rendered[attr]=source;return}
+   const local=dict[source];
+   if(local){el.setAttribute(attr,local);rendered[attr]=local;return}
+   const cached=translationCache[lang+'|'+source];
+   if(cached){el.setAttribute(attr,cached);rendered[attr]=cached;return}
+   if(persianPattern.test(source)){
+    // Attribute translation is queued through a temporary text node, then copied back.
+    const token=document.createElement('span');
+    token.textContent=source;
+    token.hidden=true;
+    token.dataset.noTranslate='';
+    el.insertAdjacentElement('afterend',token);
+    queueMicrotask(()=>{
+     const observer=new MutationObserver(()=>{
+      const value=token.textContent;
+      if(value!==source){el.setAttribute(attr,value);rendered[attr]=value;observer.disconnect();token.remove()}
+     });
+     observer.observe(token,{childList:true,subtree:true,characterData:true});
+     queueText(token.firstChild,source);
+    });
+   }
+  });
+ });
+}
+function translate(root=document){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ let node;while((node=walker.nextNode()))translateTextNode(node);
+ translateAttributes(root);
+}
+function setLanguage(value){
+ if(!languageOptions.some(item=>item.code===value))value='fa';
+ lang=value;languageVersion++;
+ const meta=languageOptions.find(item=>item.code===value);
+ document.documentElement.lang=value;
+ document.documentElement.dir=meta?.dir||'ltr';
+ const picker=document.querySelector('.language-picker select');
+ if(picker&&picker.value!==value)picker.value=value;
+ translate(document);
+ try{localStorage.setItem('aziwish-language',value)}catch{}
+ window.dispatchEvent(new CustomEvent('azi-language-changed',{detail:{language:value,direction:meta?.dir||'ltr'}}));
+}
+function mountFounderCredit(){
+ if(document.getElementById('azi-founder-credit'))return;
+ const footer=document.createElement('footer');footer.id='azi-founder-credit';footer.className='azi-founder-credit';
+ const label=document.createElement('span');label.textContent='بنیان‌گذار AZi Wish';
+ const email=document.createElement('a');email.href='mailto:azizullahezati27@gmail.com';email.textContent='azizullahezati27@gmail.com';
+ footer.append(label,document.createTextNode(' · '),email);document.body.append(footer);
+}
+function mount(){
+ if(!document.getElementById('azi-language-style')){
+  const style=document.createElement('style');style.id='azi-language-style';
+  style.textContent='.language-picker{display:inline-flex;align-items:center;gap:6px;margin:5px 8px;color:inherit;font-size:12px;white-space:nowrap}.language-picker select{background:rgba(12,32,50,.96);color:#fff;border:1px solid rgba(160,190,220,.55);border-radius:9px;padding:6px 8px;font:inherit;max-width:160px}.azi-founder-credit{display:block;text-align:center;margin:24px auto 12px;padding:8px 12px;color:#9aabba;font-size:10px;line-height:1.5;opacity:.82}.azi-founder-credit a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(160,190,220,.45)}';
+  document.head.append(style);
+ }
+ const host=document.querySelector('.section-nav')||document.querySelector('nav')||document.querySelector('header.top')||document.querySelector('.brand-head')||document.querySelector('header');
+ if(!host)return;
+ const wrap=document.createElement('label');wrap.className='language-picker';wrap.setAttribute('aria-label','Language');wrap.textContent='🌐 ';
+ const select=document.createElement('select');select.setAttribute('aria-label','Language');
+ languageOptions.forEach(item=>{const option=document.createElement('option');option.value=item.code;option.textContent=item.name;select.append(option)});
+ let saved='fa';try{saved=localStorage.getItem('aziwish-language')||'fa'}catch{}
+ if(!languageOptions.some(item=>item.code===saved))saved='fa';
+ select.value=saved;select.addEventListener('change',()=>setLanguage(select.value));
+ wrap.append(select);host.append(wrap);lang=saved;setLanguage(saved);mountFounderCredit();
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
-new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes){if(n.nodeType===Node.ELEMENT_NODE)translate(n);else if(n.nodeType===Node.TEXT_NODE&&n.parentElement)translate(n.parentElement)}}).observe(document.documentElement,{subtree:true,childList:true});
-})();
+const observer=new MutationObserver(records=>{
+ for(const record of records){
+  if(record.type==='characterData'){translateTextNode(record.target);continue}
+  for(const added of record.addedNodes){
+   if(added.nodeType===Node.ELEMENT_NODE)translate(added);
+   else if(added.nodeType===Node.TEXT_NODE)translateTextNode(added);
+  }
+ }
+});
+observer.observe(document.documentElement,{subtree:true,childList:true,characterData:true});
