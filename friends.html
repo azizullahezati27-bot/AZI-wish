@@ -46,7 +46,7 @@
 </section>
 <section class="friend-panel"><h2>درخواست‌های دریافتی</h2><p class="friend-note">درخواست‌ها را قبول یا رد کنید.</p><div id="incomingList" class="friend-empty">در حال دریافت…</div></section>
 <section class="friend-panel"><h2>درخواست‌های فرستاده‌شده</h2><div id="sentList" class="friend-empty">در حال دریافت…</div></section>
-<section class="friend-panel"><h2>دوستان من</h2><div id="friendList" class="friend-empty">در حال دریافت…</div></section>
+<section class="friend-panel"><h2>دوستان من</h2><div id="friendList" class="friend-empty">در حال دریافت…</div></section><section class="friend-panel"><h2>کاربران مسدودشده</h2><div id="blockedList" class="friend-empty">در حال دریافت…</div></section>
 <section class="friend-panel">
 <h2>اطلاعات شخصی و حریم خصوصی</h2>
 <p class="friend-note">همه موارد اختیاری‌اند. حالت پیش‌فرض هر مورد «فقط خودم» است. برای هر اطلاعات جداگانه انتخاب کنید چه کسانی آن را ببینند.</p>
@@ -108,8 +108,8 @@ async function viewDetails(id){
 async function refreshLists(){
  const {data:requests,error}=await db.from('azi_friend_requests').select('id,sender_id,recipient_id,status,created_at').or('sender_id.eq.'+session.user.id+',recipient_id.eq.'+session.user.id).order('created_at',{ascending:false}).limit(100);
  if(error){say('searchStatus','دریافت فهرست دوستان ناموفق بود: '+error.message);return}
- const rows=requests||[],ids=rows.flatMap(r=>[r.sender_id,r.recipient_id]);let people={};try{people=await getProfiles(ids)}catch(e){say('searchStatus','اطلاعات کاربران دریافت نشد.');return}
- const incoming=rows.filter(r=>r.status==='pending'&&r.recipient_id===session.user.id),sent=rows.filter(r=>r.status==='pending'&&r.sender_id===session.user.id),friends=rows.filter(r=>r.status==='accepted');
+ const rows=requests||[];const {data:blockedRows, error:blockError}=await db.from('azi_user_blocks').select('blocked_user_id').eq('user_id',session.user.id);if(blockError){say('searchStatus','فهرست مسدودشده‌ها دریافت نشد.');return}const blockedIds=new Set((blockedRows||[]).map(b=>b.blocked_user_id));const ids=[...rows.flatMap(r=>[r.sender_id,r.recipient_id]),...blockedIds];let people={};try{people=await getProfiles(ids)}catch(e){say('searchStatus','اطلاعات کاربران دریافت نشد.');return}
+ const incoming=rows.filter(r=>r.status==='pending'&&r.recipient_id===session.user.id),sent=rows.filter(r=>r.status==='pending'&&r.sender_id===session.user.id),friends=rows.filter(r=>r.status==='accepted'&&!blockedIds.has(r.sender_id===session.user.id?r.recipient_id:r.sender_id));
  for(const [id,items,empty] of [['incomingList',incoming,'درخواست دریافتی ندارید.'],['sentList',sent,'درخواست فرستاده‌شده ندارید.'],['friendList',friends,'هنوز دوستی ثبت نشده است.']]){
   const box=$(id);box.replaceChildren();if(!items.length){box.className='friend-empty';box.textContent=empty;continue}box.className='';
   items.forEach(r=>{const other=people[r.sender_id===session.user.id?r.recipient_id:r.sender_id];if(!other)return;const actions=node('div','friend-actions');
@@ -118,6 +118,7 @@ async function refreshLists(){
    box.append(personRow(other,actions));
   });
  }
+ const blockedBox=$('blockedList');blockedBox.replaceChildren();if(!blockedIds.size){blockedBox.className='friend-empty';blockedBox.textContent='کاربری را مسدود نکرده‌اید.';}else{blockedBox.className='';for(const id of blockedIds){const person=people[id];if(!person)continue;const actions=node('div','friend-actions');actions.append(button('رفع مسدودیت',async()=>{const {error}=await db.rpc('set_azi_user_block',{target_user:id,block_user:false});if(error){say('searchStatus','رفع مسدودیت انجام نشد: '+error.message);return}await refreshLists();}));blockedBox.append(personRow(person,actions));}}
 }
 async function loadOwnDetails(){
  const {data,error}=await db.from('azi_profile_details').select('*').eq('user_id',session.user.id).maybeSingle();
