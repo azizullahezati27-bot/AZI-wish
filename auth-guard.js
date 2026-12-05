@@ -3,7 +3,7 @@
 var current=location.pathname+location.search+location.hash;
 var target='./auth.html?next='+encodeURIComponent(current);
 function deny(){location.replace(target)}
-function allow(){document.documentElement.style.visibility='visible';document.documentElement.removeAttribute('data-auth-check')}
+function allow(){document.documentElement.style.visibility='visible';document.documentElement.removeAttribute('data-auth-check');window.dispatchEvent(new Event('azi:auth-ready'))}
 document.documentElement.style.visibility='hidden';
 document.documentElement.setAttribute('data-auth-check','pending');
 var cfg=window.AZI_SUPABASE_CONFIG;
