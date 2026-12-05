@@ -96,7 +96,7 @@ let translationCache={};
 try{translationCache=JSON.parse(localStorage.getItem(cacheKey)||'{}')||{}}catch{}
 let lang='fa',languageVersion=0,queue=[],queued=new WeakSet(),flushTimer=null;
 const persianPattern=/[\u0600-\u06FF]/;
-const excludedText='script,style,textarea,input,select,option,pre,code,[contenteditable="true"],[data-no-translate],.post > p,.post > strong,.post-comment,.comment-thread p,.post-translation,.friend-person,.friend-detail,.poetry-verse,.poetry-author,.message-body,.chat-message,.user-content';
+const excludedText='script,style,textarea,input,select,option,pre,code,[contenteditable="true"],[data-no-translate],[data-user-content],.post p,.post strong,.post-comment,.comment-thread p,.post-translation,.friend-person,.friend-detail,.poetry-verse,.poetry-author,.message-body,.chat-message,.user-content';
 function activeDictionary(){return dictionaries[lang]||{}}
 function getOriginalText(node){
  const current=node.nodeValue,rendered=renderedText.get(node);
@@ -132,7 +132,7 @@ async function requestTranslations(items,target,version){
   const group=unique.slice(i,i+4);
   await Promise.all(group.map(async item=>{
    try{
-    const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=fa&tl='+encodeURIComponent(target)+'&dt=t&q='+encodeURIComponent(item.source);
+    const url='https://translate.googleapis.com/translate_a/single?client=dict-chrome-ex&sl=fa&tl='+encodeURIComponent(target)+'&dt=t&q='+encodeURIComponent(item.source);
     const response=await fetch(url,{method:'GET',mode:'cors',credentials:'omit'});
     if(!response.ok)throw new Error('translation service unavailable');
     const data=await response.json();
