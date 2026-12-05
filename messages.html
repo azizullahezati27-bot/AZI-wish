@@ -53,7 +53,7 @@ video{background:#000}
 <section class="panel messenger-panel" id="chat"><h2>پیام‌رسان خصوصی AZi</h2>
 <p class="notice">نسخهٔ نخست: پیام خصوصی متنی با دسترسی محدود به دو عضو گفتگو. برای آغاز گفتگو، نام کاربری دقیق مخاطب را وارد کنید.</p>
 <div class="form-row"><input id="dmUsername" maxlength="30" placeholder="نام کاربری مخاطب (username)"><button id="dmStart" type="button">شروع گفتگوی خصوصی</button></div>
-<p id="dmStatus" class="notice" aria-live="polite">برای پیام‌دادن وارد حساب شوید.</p>
+
 <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start">
  <div><strong>گفتگوهای اخیر</strong><div id="dmInbox" class="muted">پس از ورود، گفتگوها نمایش داده می‌شوند.</div></div>
  <div><strong id="dmTitle">گفتگو را انتخاب کنید</strong><div id="dmMessages" style="max-height:380px;overflow:auto;margin:12px 0;padding:8px;border:1px solid var(--line);border-radius:14px"></div>
@@ -99,7 +99,7 @@ async function initMessengerPage(){
  db.auth.onAuthStateChange((_event,next)=>{session=next;setTimeout(()=>{document.getElementById('connectionStatus').textContent=session?'حساب آنلاین متصل است.':'از حساب خارج شده‌اید.';window.dispatchEvent(new Event('azi-auth-ready'))},0)});
 }
 </script>
-<script src="./messenger.js?v=20261205-3"></script>
+<script src="./messenger.js?v=20261205-4"></script>
 <script src="./calls.js"></script>
 <script src="./language.js?v=20261205-6"></script>
 <script>initMessengerPage();</script>
