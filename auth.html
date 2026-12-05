@@ -44,31 +44,31 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #e943
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
  
 /* AZi Wish — celestial magazine account theme */
-:root{--ink:#edf2f8;--muted:#aab8c8;--rose:#e3bd79;--line:rgba(224,190,126,.25)}
+:root{--ink:#edf2f8;--muted:#aab8c8;--rose:#8fb9dc;--line:rgba(143,185,220,.24)}
 html{background:#071321;color-scheme:dark}
 body{color:#edf2f8;background:radial-gradient(ellipse at 50% 22%,rgba(42,105,148,.45),transparent 40%),radial-gradient(ellipse at 12% 10%,rgba(25,58,90,.72),transparent 38%),linear-gradient(180deg,#06101e 0%,#0b1c30 52%,#071321 100%)}
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
- radial-gradient(ellipse 90% 14% at 50% 18%,transparent 57%,rgba(226,190,121,.72) 58%,rgba(255,226,164,.16) 59%,transparent 61%),
- radial-gradient(ellipse 110% 18% at 50% 62%,transparent 60%,rgba(220,185,117,.52) 61%,transparent 63%),
+ radial-gradient(ellipse 90% 14% at 50% 18%,transparent 57%,rgba(105,169,211,.35) 58%,rgba(173,218,246,.10) 59%,transparent 61%),
+ radial-gradient(ellipse 110% 18% at 50% 62%,transparent 60%,rgba(105,169,211,.25) 61%,transparent 63%),
  linear-gradient(90deg,transparent 42%,rgba(95,181,226,.08) 48%,rgba(153,218,249,.25) 50%,rgba(95,181,226,.08) 52%,transparent 58%)}
 body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(1,7,15,.18)),radial-gradient(ellipse at 50% 100%,rgba(129,183,214,.17),transparent 38%)}
-.brand-name{font-family:Georgia,"Times New Roman",serif;color:#f1d9a8;font-weight:400;letter-spacing:2px;text-shadow:0 0 24px rgba(223,186,115,.18)}
-.brand-name span{color:#fff2d4}
-.brand-ornament{color:#d8b879}
-.brand-caption,.page-kicker{color:#d2b77f}
-.magazine-page{background:linear-gradient(135deg,rgba(19,43,65,.94),rgba(8,24,41,.9));border:1px solid rgba(221,188,124,.26);box-shadow:0 18px 42px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08);color:#edf2f8}
-.magazine-page:before{background:linear-gradient(transparent,#d9b875,transparent)}
-h1,h2{color:#f4ead6}
+.brand-name{font-family:Georgia,"Times New Roman",serif;color:#edf4fb;font-weight:400;letter-spacing:2px;text-shadow:0 0 24px rgba(130,183,220,.12)}
+.brand-name span{color:#c9d9e8}
+.brand-ornament{color:#8fb9dc}
+.brand-caption,.page-kicker{color:#9ebbd3}
+.magazine-page{background:linear-gradient(135deg,rgba(19,43,65,.94),rgba(8,24,41,.9));border:1px solid rgba(143,185,220,.22);box-shadow:0 18px 42px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08);color:#edf2f8}
+.magazine-page:before{background:linear-gradient(transparent,#8fb9dc,transparent)}
+h1,h2{color:#edf4fb}
 .muted,.magazine-copy{color:#b5c1ce}
-.magazine-number{color:#d9b875}
-input{background:rgba(5,19,33,.9);border-color:rgba(224,190,126,.27);color:#f3f5f7}
+.magazine-number{color:#9ebbd3}
+input{background:rgba(5,19,33,.9);border-color:rgba(143,185,220,.24);color:#f3f5f7}
 input::placeholder{color:#8194a8}
-button,.link{background:linear-gradient(145deg,#d9b875,#9d7941);border:1px solid #f1dba7;color:#101b27;box-shadow:0 6px 20px rgba(204,165,93,.18)}
-button.secondary{background:rgba(10,28,46,.85);border-color:rgba(224,190,126,.38);color:#f1e7d3}
-.notice{background:rgba(8,25,42,.84);border-color:rgba(224,190,126,.22);color:#c1cbd5}
+button{background:#edf4fb;border:1px solid #edf4fb;color:#10243a;box-shadow:0 5px 16px rgba(0,0,0,.16)}
+button.secondary{background:rgba(10,28,46,.85);border-color:rgba(143,185,220,.35);color:#edf4fb}
+.notice{background:rgba(8,25,42,.84);border-color:rgba(143,185,220,.20);color:#c1cbd5}
 .error{color:#ff9eae}.success{color:#9edbb8}
 footer{color:#9eacbc}
-::selection{background:#d9b875;color:#071321}
+::selection{background:#8fb9dc;color:#071321}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -102,7 +102,6 @@ footer{color:#9eacbc}
 </form>
 <button id="resetBtn" type="button" class="secondary">فراموشی رمز عبور</button>
 <div id="status" class="notice" role="status" aria-live="polite">در حال بررسی تنظیمات اتصال…</div>
-<a class="link" href="./index.html">بازگشت به خانه</a>
 <button id="logoutBtn" type="button" class="secondary hidden">خروج از حساب</button>
 </main>
 <footer>AZi wish © 2026</footer>
