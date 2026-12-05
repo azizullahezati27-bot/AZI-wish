@@ -90,6 +90,7 @@ const languageOptions=[
  {code:'id',name:'Bahasa Indonesia',dir:'ltr'},
  {code:'sw',name:'Kiswahili',dir:'ltr'}
 ];
+const localeByLanguage={fa:'fa-AF',en:'en-US',ps:'ps-AF',uz:'uz-UZ',ur:'ur-PK',tr:'tr-TR',ar:'ar',hi:'hi-IN',bn:'bn-BD','zh-CN':'zh-CN',ru:'ru-RU',fr:'fr-FR',es:'es-ES',pt:'pt-PT',de:'de-DE',it:'it-IT',ja:'ja-JP',ko:'ko-KR',id:'id-ID',sw:'sw-KE'};
 const sourceText=new WeakMap(),renderedText=new WeakMap(),sourceAttrs=new WeakMap(),renderedAttrs=new WeakMap();
 const cacheKey='aziwish-translation-cache-v2';
 let translationCache={};
@@ -222,6 +223,8 @@ function setLanguage(value){
  const meta=languageOptions.find(item=>item.code===value);
  document.documentElement.lang=value;
  document.documentElement.dir=meta?.dir||'ltr';
+ window.AZI_LOCALE=localeByLanguage[value]||value;
+ document.querySelectorAll('[data-azi-timestamp]').forEach(el=>{const date=new Date(el.dataset.aziTimestamp);if(!Number.isNaN(date.getTime()))el.textContent=date.toLocaleString(window.AZI_LOCALE)});
  const picker=document.querySelector('.language-picker select');
  if(picker&&picker.value!==value)picker.value=value;
  translate(document);
