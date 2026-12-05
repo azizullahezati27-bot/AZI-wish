@@ -13,10 +13,10 @@
   const wrap=document.createElement('div');
   wrap.style.cssText='padding:9px 11px;margin:8px 0;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--line);overflow-wrap:anywhere';
   const head=document.createElement('div');head.style.cssText='font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px';
-  const who=document.createElement('strong');who.textContent=authorName+(message.sender_id===session.user.id?' (شما)':'');
+  const who=document.createElement('strong');who.dataset.userContent='true';who.textContent=authorName+(message.sender_id===session.user.id?' (شما)':'');
   const when=document.createElement('span');when.textContent=new Date(message.created_at).toLocaleString('fa-AF');
   head.append(who,when);
-  const body=document.createElement('p');body.style.cssText='white-space:pre-wrap;margin:5px 0';body.textContent=message.deleted_for_everyone_at?'این پیام برای همه حذف شد.':message.body;
+  const body=document.createElement('p');body.style.cssText='white-space:pre-wrap;margin:5px 0';if(!message.deleted_for_everyone_at)body.dataset.userContent='true';body.textContent=message.deleted_for_everyone_at?'این پیام برای همه حذف شد.':message.body;
   wrap.append(head,body);
   if(!message.deleted_for_everyone_at){
    const controls=document.createElement('div');controls.style.cssText='display:flex;gap:6px;flex-wrap:wrap';
@@ -40,7 +40,7 @@
   for(const media of data||[]){
    const card=document.createElement('div');card.style.cssText='padding:10px;margin:9px 0;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.04)';
    const head=document.createElement('div');head.style.cssText='font-size:12px;color:var(--muted);margin-bottom:7px';
-   head.textContent=(names[media.sender_id]||'عضو AZi')+(media.sender_id===session.user.id?' (شما)':'')+' · '+new Date(media.created_at).toLocaleString('fa-AF');
+   head.dataset.userContent='true';head.textContent=(names[media.sender_id]||'عضو AZi')+(media.sender_id===session.user.id?' (شما)':'')+' · '+new Date(media.created_at).toLocaleString('fa-AF');
    card.append(head);
    const expiredAt=media.delete_after||media.fallback_delete_at;
    if(expiredAt&&new Date(expiredAt)<=new Date()){
