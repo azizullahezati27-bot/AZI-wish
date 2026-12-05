@@ -260,3 +260,5 @@ const observer=new MutationObserver(records=>{
  }
 });
 observer.observe(document.documentElement,{subtree:true,childList:true,characterData:true});
+
+})();
