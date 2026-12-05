@@ -372,7 +372,13 @@ create policy "Conversation members upload own media metadata" on public.direct_
    or (media_kind in ('image','video') and delete_after is not null and fallback_delete_at is null))
  and exists(select 1 from public.direct_conversations c where c.id=conversation_id and (select auth.uid()) in (c.user_a,c.user_b))
 );
-grant select,insert on public.direct_message_media to authenticated;
+drop policy if exists "Conversation members delete own media metadata" on public.direct_message_media;
+create policy "Conversation members delete own media metadata" on public.direct_message_media
+for delete to authenticated using (
+ sender_id=(select auth.uid())
+ and exists(select 1 from public.direct_conversations c where c.id=conversation_id and (select auth.uid()) in (c.user_a,c.user_b))
+);
+grant select,insert,delete on public.direct_message_media to authenticated;
 create or replace function public.register_direct_media_play(target_media uuid)
 returns table(plays integer, scheduled_delete_at timestamptz)
 language plpgsql security definer set search_path = ''
@@ -408,8 +414,15 @@ create policy "DM members read their conversation media" on storage.objects for 
  bucket_id='aziwish-private-media' and exists(select 1 from public.direct_conversations c where c.id::text=(storage.foldername(name))[1] and (select auth.uid()) in (c.user_a,c.user_b))
 );
 drop policy if exists "DM members remove media in their conversation" on storage.objects;
-create policy "DM members remove media in their conversation" on storage.objects for delete to authenticated using (
- bucket_id='aziwish-private-media' and exists(select 1 from public.direct_conversations c where c.id::text=(storage.foldername(name))[1] and (select auth.uid()) in (c.user_a,c.user_b))
+drop policy if exists "DM senders remove their own conversation media" on storage.objects;
+create policy "DM senders remove their own conversation media" on storage.objects for delete to authenticated using (
+ bucket_id='aziwish-private-media' and exists(
+  select 1 from public.direct_message_media m
+  join public.direct_conversations c on c.id=m.conversation_id
+  where m.object_path=name and m.sender_id=(select auth.uid())
+    and c.id::text=(storage.foldername(name))[1]
+    and (select auth.uid()) in (c.user_a,c.user_b)
+ )
 );
 do $$ begin
  if exists(select 1 from pg_publication where pubname='supabase_realtime')
