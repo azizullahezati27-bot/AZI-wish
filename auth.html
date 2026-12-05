@@ -119,6 +119,13 @@ footer{color:#9eacbc}
 const $=id=>document.getElementById(id);
 let mode='login',client=null;
 function message(text,kind){$('status').textContent=text;$('status').className='notice '+(kind||'')}
+function safeNext(){
+ const value=new URLSearchParams(location.search).get('next');
+ if(!value)return './index.html';
+ try{const target=new URL(value,location.origin);if(target.origin===location.origin&&target.pathname.startsWith('/Azi-wish/'))return target.href}catch(e){}
+ return './index.html';
+}
+function enterApp(){message('ورود موفق بود؛ در حال بازکردن صفحه…','success');setTimeout(()=>location.replace(safeNext()),500)}
 function setMode(next){mode=next;$('submitBtn').textContent=next==='login'?'ورود':next==='signup'?'ساخت حساب':'ثبت رمز جدید';$('loginTab').className=next==='login'?'':'secondary';$('signupTab').className=next==='signup'?'':'secondary';$('password').autocomplete=next==='login'?'current-password':'new-password';}
 $('loginTab').addEventListener('click',()=>setMode('login'));
 $('signupTab').addEventListener('click',()=>setMode('signup'));
@@ -127,7 +134,7 @@ if(!window.supabase||!cfg||!cfg.url||!cfg.anonKey||cfg.url.includes('YOUR_')||cf
 $('configNotice').classList.remove('hidden');message('برای فعال‌شدن ثبت‌نام آنلاین، ابتدا تنظیمات Supabase را وارد کنید.','error');
 }else{
 client=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
-client.auth.getSession().then(({data,error})=>{if(error)message(error.message,'error');else if(data.session){message('وارد حساب شده‌اید: '+data.session.user.email,'success');$('logoutBtn').classList.remove('hidden')}else message('آمادهٔ ورود یا ثبت‌نام هستید.','success')});
+client.auth.getSession().then(({data,error})=>{if(error)message(error.message,'error');else if(data.session){$('logoutBtn').classList.remove('hidden');enterApp()}else message('برای دیدن صفحات برنامه، با ایمیل وارد شوید یا حساب بسازید.','success')});
 client.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){setMode('reset');message('رمز عبور جدید خود را وارد کنید.','success')}});
 }
 $('authForm').addEventListener('submit',async e=>{
@@ -136,11 +143,11 @@ const email=$('email').value.trim(),password=$('password').value;
 if(password.length<8){message('رمز عبور باید دست‌کم ۸ نویسه داشته باشد.','error');return}
 $('submitBtn').disabled=true;
 try{
-const result=mode==='signup'?await client.auth.signUp({email,password,options:{emailRedirectTo:'https://azizullahezati27-bot.github.io/Azi-wish/auth.html'}}):mode==='reset'?await client.auth.updateUser({password}):await client.auth.signInWithPassword({email,password});
+const result=mode==='signup'?await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname+(location.search||'')}}):mode==='reset'?await client.auth.updateUser({password}):await client.auth.signInWithPassword({email,password});
 if(result.error)throw result.error;
 if(mode==='signup'&&!result.data.session)message('حساب ساخته شد. برای فعال‌سازی، ایمیل خود را بررسی و پیوند تأیید را باز کنید.','success');else if(mode==='reset')message('رمز عبور با موفقیت تغییر کرد.','success');
 else message('ورود موفق بود.','success');
-if(result.data.session)$('logoutBtn').classList.remove('hidden');
+if(result.data.session){$('logoutBtn').classList.remove('hidden');if(mode!=='reset')enterApp()}
 }catch(err){message(err.message||'عملیات انجام نشد.','error')}finally{$('submitBtn').disabled=false}
 });
 $('resetBtn').addEventListener('click',async()=>{
