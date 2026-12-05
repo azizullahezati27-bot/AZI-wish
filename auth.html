@@ -99,7 +99,7 @@ footer{color:#9eacbc}
 <button id="submitBtn" type="submit">ورود</button>
 </form>
 <button id="resetBtn" type="button" class="secondary">فراموشی رمز عبور</button>
-<div id="status" class="notice" role="status" aria-live="polite">در حال بررسی تنظیمات اتصال…</div>
+<div id="status" class="notice hidden" role="status" aria-live="polite"></div>
 <button id="logoutBtn" type="button" class="secondary hidden">خروج از حساب</button>
 </main>
 
@@ -109,7 +109,7 @@ footer{color:#9eacbc}
 'use strict';
 const $=id=>document.getElementById(id);
 let mode='login',client=null;
-function message(text,kind){$('status').textContent=text;$('status').className='notice '+(kind||'')}
+function message(text,kind){$('status').textContent=text;$('status').className='notice '+(kind||'');$('status').classList.remove('hidden')}
 function safeNext(){
  const value=new URLSearchParams(location.search).get('next');
  if(!value)return './index.html';
@@ -130,7 +130,7 @@ if(!window.supabase||!cfg||!cfg.url||!cfg.anonKey||cfg.url.includes('YOUR_')||cf
 $('configNotice').classList.remove('hidden');message('برای فعال‌شدن ثبت‌نام آنلاین، ابتدا تنظیمات Supabase را وارد کنید.','error');
 }else{
 client=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
-client.auth.getSession().then(({data,error})=>{if(error)message(error.message,'error');else if(data.session){$('logoutBtn').classList.remove('hidden');enterApp()}else message('برای دیدن صفحات برنامه، با ایمیل وارد شوید یا حساب بسازید.','success')});
+client.auth.getSession().then(({data,error})=>{if(error)message(error.message,'error');else if(data.session){$('logoutBtn').classList.remove('hidden');enterApp()}else $('status').classList.add('hidden')});
 client.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){setMode('reset');message('رمز عبور جدید خود را وارد کنید.','success')}});
 }
 $('authForm').addEventListener('submit',async e=>{
