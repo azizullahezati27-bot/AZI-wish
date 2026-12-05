@@ -127,6 +127,7 @@ $('emailMethod').addEventListener('click',()=>setAuthMethod('email'));
 $('phoneMethod').addEventListener('click',()=>setAuthMethod('phone'));
 $('loginTab').addEventListener('click',()=>setMode('login'));
 $('signupTab').addEventListener('click',()=>setMode('signup'));
+setAuthMethod('email');
 const cfg=window.AZI_SUPABASE_CONFIG;
 if(!window.supabase||!cfg||!cfg.url||!cfg.anonKey||cfg.url.includes('YOUR_')||cfg.anonKey.includes('YOUR_')){
 $('configNotice').classList.remove('hidden');message('برای فعال‌شدن ثبت‌نام آنلاین، ابتدا تنظیمات Supabase را وارد کنید.','error');
@@ -141,8 +142,8 @@ $('submitBtn').disabled=true;
 try{
 let result;
 if(authMethod==='phone'){
-const phone=$('phone').value.trim().replace(/[\\s()-]/g,'');
-if(!/^\\+[1-9]\\d{7,14}$/.test(phone))throw new Error('شماره را با کد کشور وارد کنید؛ نمونه: +937XXXXXXXX');
+const phone=$('phone').value.trim().replace(/[\s()-]/g,'');
+if(!/^\+[1-9]\d{7,14}$/.test(phone))throw new Error('شماره را با کد کشور وارد کنید؛ نمونه: +937XXXXXXXX');
 if(!otpSent){
 result=await client.auth.signInWithOtp({phone});
 if(result.error)throw result.error;
@@ -151,7 +152,7 @@ message('کد تأیید به شماره شما فرستاده شد. کد پیا
 return;
 }
 const token=$('otp').value.trim();
-if(!/^\\d{6}$/.test(token))throw new Error('کد تأیید باید ۶ رقم باشد.');
+if(!/^\d{6}$/.test(token))throw new Error('کد تأیید باید ۶ رقم باشد.');
 result=await client.auth.verifyOtp({phone,token,type:'sms'});
 }else{
 const email=$('email').value.trim(),password=$('password').value;
