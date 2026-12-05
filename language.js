@@ -126,28 +126,30 @@ function setNodeTranslation(node,source,value,version){
  if(node.nodeValue!==value)node.nodeValue=value;
 }
 async function requestTranslations(items,target,version){
- const pending=items.filter(x=>!translationCache[target+'|'+x.source]);
- if(!pending.length)return;
- const qs=new URLSearchParams({client:'gtx',sl:'fa',tl:target,dt:'t'});
- pending.forEach(x=>qs.append('q',x.source));
- try{
-  const response=await fetch('https://translate.googleapis.com/translate_a/single?'+qs.toString(),{method:'GET',mode:'cors',credentials:'omit'});
-  if(!response.ok)throw new Error('translation service unavailable');
-  const data=await response.json();
-  let results=[];
-  if(pending.length===1&&Array.isArray(data?.[0]))results=[data[0].map(x=>x?.[0]||'').join('')];
-  else if(Array.isArray(data?.[0])&&data[0].length===pending.length&&data[0].every(x=>Array.isArray(x)))results=data[0].map(x=>x.map(y=>y?.[0]||'').join(''));
-  else if(Array.isArray(data)&&data.length===pending.length&&data.every(x=>Array.isArray(x?.[0])))results=data.map(x=>x[0].map(y=>y?.[0]||'').join(''));
-  if(results.length!==pending.length)throw new Error('unexpected translation response');
-  pending.forEach((item,index)=>cacheTranslation(target+'|'+item.source,results[index]||item.source));
- }catch(error){
-  // Keep the interface usable offline; English dictionary is the fallback when available.
-  pending.forEach(item=>cacheTranslation(target+'|'+item.source,dictionaries.en?.[item.source]||item.source));
+ const unique=[...new Map(items.filter(x=>!translationCache[target+'|'+x.source]).map(x=>[x.source,x])).values()];
+ const translated=new Map();
+ for(let i=0;i<unique.length;i+=4){
+  const group=unique.slice(i,i+4);
+  await Promise.all(group.map(async item=>{
+   try{
+    const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=fa&tl='+encodeURIComponent(target)+'&dt=t&q='+encodeURIComponent(item.source);
+    const response=await fetch(url,{method:'GET',mode:'cors',credentials:'omit'});
+    if(!response.ok)throw new Error('translation service unavailable');
+    const data=await response.json();
+    const value=Array.isArray(data?.[0])?data[0].map(part=>part?.[0]||'').join(''): '';
+    if(!value)throw new Error('empty translation');
+    cacheTranslation(target+'|'+item.source,value);translated.set(item.source,value);
+   }catch(error){
+    const fallback=dictionaries.en?.[item.source];
+    if(fallback){cacheTranslation(target+'|'+item.source,fallback);translated.set(item.source,fallback)}
+   }
+  }));
+  if(version!==languageVersion)return;
  }
  if(version!==languageVersion)return;
  items.forEach(item=>{
-  const translated=translationCache[target+'|'+item.source];
-  if(translated)setNodeTranslation(item.node,item.source,translated,version);
+  const value=translationCache[target+'|'+item.source]||translated.get(item.source);
+  if(value)setNodeTranslation(item.node,item.source,value,version);
  });
 }
 function queueText(node,source){
