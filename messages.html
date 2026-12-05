@@ -99,7 +99,7 @@ async function initMessengerPage(){
  db.auth.onAuthStateChange((_event,next)=>{session=next;setTimeout(()=>{document.getElementById('connectionStatus').textContent=session?'حساب آنلاین متصل است.':'از حساب خارج شده‌اید.';window.dispatchEvent(new Event('azi-auth-ready'))},0)});
 }
 </script>
-<script src="./messenger.js?v=20261205-5"></script>
+<script src="./messenger.js?v=20261205-6"></script>
 <script src="./calls.js"></script>
 <script src="./language.js?v=20261205-6"></script>
 <script>initMessengerPage();</script>
