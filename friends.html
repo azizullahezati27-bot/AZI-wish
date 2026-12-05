@@ -71,7 +71,7 @@ const say=(id,msg)=>$(id).textContent=msg;
 function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function profileMap(rows){const map={};(rows||[]).forEach(p=>map[p.id]=p);return map}
 async function getProfiles(ids){if(!ids.length)return{};const {data,error}=await db.from('profiles').select('id,username,display_name,avatar_url').in('id',[...new Set(ids)]);if(error)throw error;return profileMap(data)}
-function personRow(person,actions){const row=node('article','friend-row'),info=node('div','friend-person'),name=node('strong',(person.avatar_url||'👤')+' '+(person.display_name||person.username||'کاربر AZi Wish')),username=node('small','@'+(person.username||''));info.append(name,username);row.append(info,actions);return row}
+function personRow(person,actions){const row=node('article','friend-row');row.dataset.userId=person.id;const info=node('div','friend-person'),name=node('strong','',(person.avatar_url||'👤')+' '+(person.display_name||person.username||'کاربر AZi Wish')),username=node('small','','@'+(person.username||''));info.append(name,username);row.append(info,actions);return row}
 function button(label,fn,secondary=false){const b=node('button',secondary?'friend-secondary':'',label);b.type='button';b.addEventListener('click',fn);return b}
 async function searchPeople(){
  const term=$('personSearch').value.trim();$('searchResults').replaceChildren();if(term.length<3){say('searchStatus','حداقل سه نویسه وارد کنید.');return}
@@ -103,7 +103,7 @@ async function viewDetails(id){
  if(!values||!Object.values(values).some(v=>v)){panel.textContent='این کاربر هنوز اطلاعاتی برای نمایش ثبت نکرده یا اجازه نمایش نداده است.'}
  else{keys.forEach(k=>{if(values[k]){const line=node('div','',labels[k]+' : '+values[k]);panel.append(line)}})}
  const existing=$('searchResults').querySelector('[data-detail="'+id+'"]');if(existing)existing.remove();panel.dataset.detail=id;
- const resultRow=[...$('searchResults').children].find(el=>el.querySelector('button'));if(resultRow)resultRow.after(panel);
+ const resultRow=$('searchResults').querySelector('[data-user-id="'+id+'"]');if(resultRow)resultRow.after(panel);
 }
 async function refreshLists(){
  const {data:requests,error}=await db.from('azi_friend_requests').select('id,sender_id,recipient_id,status,created_at').or('sender_id.eq.'+session.user.id+',recipient_id.eq.'+session.user.id).order('created_at',{ascending:false}).limit(100);
