@@ -10,7 +10,7 @@ html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;padding:34px 16px 50px;color:var(--ink);font:15px/2 Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 12% 8%,#f9e4eb 0,transparent 34%),radial-gradient(ellipse at 90% 35%,#f1e8ed 0,transparent 35%),linear-gradient(180deg,#fff 0%,#fcf7f9 48%,#f5edf1 100%)}
 .page{width:min(100%,620px);margin:0 auto}
 .brand-head{text-align:center;padding:8px 12px 30px}
-.brand-name{font-family:Georgia,'Times New Roman',serif;font-size:clamp(42px,10vw,62px);font-weight:400;letter-spacing:1.5px;line-height:1.2;color:#241820;margin:0}
+.brand-name{font-family:Arial,sans-serif;font-size:clamp(76px,18vw,104px);font-weight:800;letter-spacing:0;line-height:1;color:#8fb9dc;margin:0;text-shadow:0 8px 28px rgba(143,185,220,.18)}
 .brand-name span{color:var(--rose);font-weight:400}
 .brand-ornament{font-family:Georgia,serif;direction:ltr;letter-spacing:5px;font-size:17px;color:#c78c9f;margin:8px auto 4px}
 .brand-caption{font-size:12px;letter-spacing:2px;color:#88747d;margin:0}
@@ -52,7 +52,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
  radial-gradient(ellipse 110% 18% at 50% 62%,transparent 60%,rgba(105,169,211,.25) 61%,transparent 63%),
  linear-gradient(90deg,transparent 42%,rgba(95,181,226,.08) 48%,rgba(153,218,249,.25) 50%,rgba(95,181,226,.08) 52%,transparent 58%)}
 body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(1,7,15,.18)),radial-gradient(ellipse at 50% 100%,rgba(129,183,214,.17),transparent 38%)}
-.brand-name{font-family:Georgia,"Times New Roman",serif;color:#edf4fb;font-weight:400;letter-spacing:2px;text-shadow:0 0 24px rgba(130,183,220,.12)}
+.brand-name{font-family:Arial,sans-serif;color:#8fb9dc;font-weight:800;letter-spacing:0;text-shadow:0 0 24px rgba(130,183,220,.18)}
 .brand-name span{color:#c9d9e8}
 .brand-ornament{color:#8fb9dc}
 .brand-caption,.page-kicker{color:#9ebbd3}
@@ -76,9 +76,7 @@ footer{color:#9eacbc}
 </head>
 <body><div class="page">
 <header class="brand-head" aria-label="AZi Wish">
-  <div class="brand-name">AZi <span>wish</span></div>
-  <div class="brand-ornament" aria-hidden="true">))((()))))</div>
-  <p class="brand-caption">A WORLD OF WISHES</p>
+  <div class="brand-name" aria-label="AZi Wish">A</div>
 </header>
 <main class="magazine-page">
 <h1>صفحه شخصی شما</h1>
@@ -104,7 +102,7 @@ footer{color:#9eacbc}
 <div id="status" class="notice" role="status" aria-live="polite">در حال بررسی تنظیمات اتصال…</div>
 <button id="logoutBtn" type="button" class="secondary hidden">خروج از حساب</button>
 </main>
-<footer>AZi wish © 2026</footer>
+
 </div>
 <script>
 (function(){
