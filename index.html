@@ -26,7 +26,7 @@ body{color:#171318;background:radial-gradient(ellipse at 12% 8%,rgba(255,220,231
 body:before{opacity:.22;background-image:radial-gradient(2px 2px at 12% 18%,#d94d70 45%,transparent 55%),radial-gradient(1px 1px at 73% 24%,#9f7183 45%,transparent 55%),radial-gradient(2px 2px at 38% 77%,#d94d70 45%,transparent 55%),radial-gradient(1px 1px at 88% 82%,#9f7183 45%,transparent 55%),radial-gradient(1px 1px at 55% 48%,#d94d70 45%,transparent 55%)}
 header{padding-top:30px}
 .brand{background:linear-gradient(120deg,#171318 8%,#8e5267 42%,#e94367 70%,#171318 95%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 5px 22px #d98ba633}
-.brand:before{content:none!important;display:none!important}
+.brand:before{content:none!important;display:none!important}.brand small{display:none!important}
 .brand small{color:#75636b}
 header p{color:#756b72}
 nav{background:rgba(255,255,255,.82);border-block:1px solid rgba(35,25,31,.12);box-shadow:0 8px 28px #26151b0a}
@@ -82,7 +82,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
  linear-gradient(90deg,transparent 42%,rgba(95,181,226,.08) 48%,rgba(153,218,249,.25) 50%,rgba(95,181,226,.08) 52%,transparent 58%)}
 body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(1,7,15,.12)),radial-gradient(ellipse at 50% 100%,rgba(129,183,214,.16),transparent 38%)}
 header{background:linear-gradient(180deg,rgba(5,15,27,.55),transparent)}
-.brand{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:2px;background:linear-gradient(110deg,#fff4d9,#d6ad67 50%,#fff1c9);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 24px rgba(223,186,115,.2)}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:clamp(58px,12vw,92px);font-weight:700;letter-spacing:0;background:none;-webkit-text-fill-color:#fff;color:#fff;text-shadow:none}
 .brand:before{content:none!important;display:none!important}
 .brand small{color:#d4c29e}
 header p{color:#aebdce}
@@ -113,7 +113,7 @@ nav a{border-color:rgba(205,224,242,.34)}
 @media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head>
 <body>
-<header><div class="brand">AZi<small>W I S H</small></div><p>یک جهان، هزاران امکان</p><a class="action" href="./auth.html">ورود / ثبت‌نام</a></header>
+<header><div class="brand" aria-label="AZi Wish">A</div><p>یک جهان، هزاران امکان</p><a class="action" href="./auth.html">ورود / ثبت‌نام</a></header>
 <nav class="section-nav" aria-label="ناوبری اصلی"><a href="./profile.html">پروفایل من</a><a href="./auth.html">حساب کاربری</a><a href="./contacts.html">مخاطبین</a><a href="./index.html">خانه</a><a href="./messages.html">پیام‌رسان</a><a href="./community.html">صفحه مجازی</a><a href="./culture.html">فرهنگ</a><a href="./market.html">بازار</a><a href="./students.html">دانشجویان</a></nav>
 <main>
 <section class="welcome glass" id="home"><h1>به دنیای <span style="color:#c91542">AZi Wish</span> خوش آمدید</h1><p>فضایی برای خیال، فرهنگ، خانواده، دوستی، دانش و همکاری.</p></section>
