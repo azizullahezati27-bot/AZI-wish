@@ -135,33 +135,6 @@ nav a{border-color:rgba(205,224,242,.34)}
 </div></section>
 <section class="section" id="profile"><h2>صفحه شخصی من</h2><p><a id="authLink" href="./auth.html" style="color:#c91542">ورود و ثبت‌نام AZi Wish</a></p><p id="authHint" class="notice">برای استفاده از امکانات اجتماعی وارد شوید.</p><p id="connectionStatus" class="notice">در حال اتصال…</p><p id="profileStatus" class="notice"></p><div id="profileView" class="hidden"><div class="profile-head"><div class="avatar" id="profileAvatar">😊</div><div><strong id="profileName"></strong><div class="muted" id="profileBio"></div></div></div><button class="outline" id="editProfileBtn" type="button">ویرایش پروفایل</button> <button id="logoutOnline" type="button">خروج از حساب</button></div>
 <div id="profileEditor"><p class="muted">پروفایل شما پس از اتصال پایگاه داده ذخیره می‌شود.</p><input id="name" maxlength="40" placeholder="نام نمایشی"><select id="avatar"><option>😊</option><option>🌹</option><option>⭐</option><option>🦋</option><option>🌙</option></select><textarea id="bio" maxlength="180" placeholder="معرفی کوتاه"></textarea><button id="saveProfileBtn" type="button">ذخیره پروفایل</button></div></section>
-<section class="section" id="chat"><h2>پیام‌رسان خصوصی AZi</h2>
-<p class="notice">نسخهٔ نخست: پیام خصوصی متنی با دسترسی محدود به دو عضو گفتگو. برای آغاز گفتگو، نام کاربری دقیق مخاطب را وارد کنید.</p>
-<div class="form-row"><input id="dmUsername" maxlength="30" placeholder="نام کاربری مخاطب (username)"><button id="dmStart" type="button">شروع گفتگوی خصوصی</button></div>
-<p id="dmStatus" class="notice" aria-live="polite">برای پیام‌دادن وارد حساب شوید.</p>
-<div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start">
- <div><strong>گفتگوهای اخیر</strong><div id="dmInbox" class="muted">پس از ورود، گفتگوها نمایش داده می‌شوند.</div></div>
- <div><strong id="dmTitle">گفتگو را انتخاب کنید</strong><div id="dmMessages" style="max-height:380px;overflow:auto;margin:12px 0;padding:8px;border:1px solid var(--line);border-radius:14px"></div>
- <textarea id="dmComposer" maxlength="4000" placeholder="پیام خصوصی شما…" disabled></textarea><div class="share-row" style="margin:8px 0"><button id="dmSend" type="button" disabled>ارسال پیام</button><button id="dmRecord" type="button" class="outline" disabled>ضبط پیام صوتی</button><button id="dmAudioPick" type="button" class="outline" disabled onclick="document.getElementById('dmAudioFile').click()">انتخاب فایل صوتی</button><button id="dmMediaPick" type="button" class="outline" disabled onclick="document.getElementById('dmMediaFile').click()">ارسال عکس / ویدئو</button></div><input id="dmAudioFile" class="hidden" type="file" accept="audio/*" hidden><input id="dmMediaFile" class="hidden" type="file" accept="image/*,video/mp4,video/webm" hidden>
- <div id="callPanel" class="notice" style="margin-top:12px">
-  <strong>تماس صوتی و تصویری</strong>
-  <p id="callStatus" aria-live="polite">برای تماس، یک گفتگو را باز کنید.</p>
-  <div class="share-row">
-   <button id="startAudioCall" type="button" class="outline" disabled>تماس صوتی</button>
-   <button id="startVideoCall" type="button" class="outline" disabled>تماس تصویری</button>
-   <button id="acceptCall" type="button" class="love hidden">پذیرفتن تماس</button>
-   <button id="declineCall" type="button" class="outline hidden">رد تماس</button>
-   <button id="hangupCall" type="button" class="outline hidden">پایان تماس</button>
-  </div>
-  <div class="grid" style="margin-top:10px">
-   <div><video id="localCallVideo" class="hidden" autoplay muted playsinline style="width:100%;max-height:150px;border-radius:12px;background:#000"></video><small>نمای دوربین شما</small></div>
-   <div><video id="remoteCallVideo" class="hidden" autoplay playsinline style="width:100%;max-height:220px;border-radius:12px;background:#000"></video><audio id="remoteCallAudio" autoplay playsinline></audio><small>تصویر یا صدای مخاطب</small></div>
-  </div>
-  <small>تماس برای اتصال مستقیم از WebRTC استفاده می‌کند. بعضی شبکه‌ها برای برقراری تماس به سرور TURN نیاز دارند.</small>
- </div>
- </div></div>
-<div class="notice" style="margin-top:14px">صوت پس از سه بار پخش، دو دقیقه بعد به‌صورت خودکار حذف می‌شود؛ اگر سه بار پخش نشود، پس از ۱۲ ساعت پاک می‌شود. عکس و ویدئو نیز پس از ۱۲ ساعت به‌صورت خودکار حذف می‌شوند. حذف پیام متنی برای همه فقط توسط فرستنده مجاز است.</div>
-<p class="muted">اشتراک مکان فقط با اقدام و اجازهٔ صریح کاربر انجام می‌شود.</p><button class="outline" id="shareLocationBtn" type="button">اشتراک‌گذاری مکان فعلی (اختیاری)</button><p id="locationStatus" class="notice" aria-live="polite">مکان شما بدون درخواست مستقیم ارسال نمی‌شود.</p></section>
 <section class="section" id="share"><h2>اشتراک‌گذاری AZi</h2><p>لینک رسمی برنامه را برای دوستان خود بفرستید.</p><div class="share-row"><button type="button" data-share="WhatsApp">WhatsApp</button><button type="button" data-share="Telegram">Telegram</button><button type="button" data-share="Facebook">Facebook</button><button type="button" data-share="Instagram">Instagram</button><button type="button" data-share="X">X / Twitter</button></div><p id="shareStatus" class="notice">در صورت پشتیبانی دستگاه، منوی اشتراک‌گذاری باز می‌شود؛ در غیر آن لینک کپی می‌شود.</p></section>
 </main><footer>AZi Wish © 2026<br><a href="./privacy.html">حریم خصوصی</a> | <a href="./terms.html">شرایط استفاده</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -316,8 +289,6 @@ $('refreshPosts').addEventListener('click',showPosts);
 init();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
-<script src="./messenger.js"></script>
-<script src="./calls.js"></script>
 <script>
 document.querySelectorAll('[data-share]').forEach(button=>button.addEventListener('click',async()=>{
  const url=location.origin+location.pathname;
