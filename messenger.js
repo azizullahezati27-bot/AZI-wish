@@ -47,21 +47,36 @@
     const expired=document.createElement('p');expired.textContent='این رسانه در انتظار پاک‌سازی است.';card.append(expired);
    }else if(media.media_kind==='audio'){
     const play=document.createElement('button');play.type='button';play.className='outline';
-    play.textContent='▶ پخش صوت ('+media.play_count+'/3)';
-    play.disabled=media.play_count>=3;
+    play.textContent='▶ پخش صوت ('+media.play_count+'/2)';
+    play.disabled=media.play_count>=2;
     const audio=document.createElement('audio');audio.preload='none';audio.style.display='block';audio.controls=false;
+    let isPlaying=false;
     play.onclick=async()=>{
-     play.disabled=true;
-     const {data:count,error:countError}=await db.rpc('register_direct_media_play',{target_media:media.id});
-     if(countError){say(countError.message);play.disabled=media.play_count>=3;return}
-     const plays=Array.isArray(count)?count[0]?.plays:count?.plays;
-     media.play_count=Number(plays)||media.play_count+1;
-     play.textContent='▶ پخش صوت ('+media.play_count+'/3)';
+     if(isPlaying||media.play_count>=2)return;
+     isPlaying=true;play.disabled=true;
      const {data:urlData,error:urlError}=await db.storage.from(BUCKET).createSignedUrl(media.object_path,300);
-     if(urlError){say('بازکردن صوت ممکن نشد: '+urlError.message);return}
+     if(urlError){say('بازکردن صوت ممکن نشد: '+urlError.message);isPlaying=false;play.disabled=media.play_count>=2;return}
      audio.src=urlData.signedUrl;
-     audio.onended=()=>{say(media.play_count>=3?'این صوت سه بار پخش شده و برای حذف زمان‌بندی شد.':'پخش صوت پایان یافت.');play.disabled=media.play_count>=3};
-     try{await audio.play();say('در حال پخش صوت…')}catch(e){say('پخش صوت ممکن نشد: '+e.message);play.disabled=media.play_count>=3}
+     audio.currentTime=0;
+     audio.onended=async()=>{
+      audio.onended=null;
+      const {data:count,error:countError}=await db.rpc('register_direct_media_play',{target_media:media.id});
+      if(countError){say('پخش کامل شد، اما ثبت شمارش ناموفق بود: '+countError.message);isPlaying=false;play.disabled=media.play_count>=2;return}
+      const plays=Array.isArray(count)?count[0]?.plays:count?.plays;
+      media.play_count=Number(plays)||media.play_count+1;
+      const scheduled=Array.isArray(count)?count[0]?.scheduled_delete_at:count?.scheduled_delete_at;
+      play.textContent='▶ پخش صوت ('+media.play_count+'/2)';
+      if(media.play_count>=2){
+       media.delete_after=scheduled||media.delete_after;
+       say('دومین پخش کامل شد؛ صوت دو دقیقه بعد به‌صورت خودکار حذف می‌شود.');
+      }else{
+       say('اولین پخش کامل شد. یک بار دیگر قابل شنیدن است.');
+      }
+      isPlaying=false;play.disabled=media.play_count>=2;
+     };
+     audio.onerror=()=>{audio.onended=null;isPlaying=false;play.disabled=media.play_count>=2;say('پخش صوت با خطا روبه‌رو شد.')};
+     try{await audio.play();say('در حال پخش صوت…')}
+     catch(e){audio.onended=null;isPlaying=false;play.disabled=media.play_count>=2;say('پخش صوت ممکن نشد: '+e.message)}
     };
     card.append(play,audio);
    }else{
@@ -167,7 +182,7 @@
    original_name:(file.name||('AZi-'+kind)).slice(0,180),content_type:contentType,byte_size:file.size,...expiry
   });
   if(rowError){await db.storage.from(BUCKET).remove([path]);say('ثبت اطلاعات رسانه ناموفق بود: '+rowError.message);return}
-  say(kind==='audio'?'صوت فرستاده شد؛ پس از سه پخش، دو دقیقه بعد برای حذف زمان‌بندی می‌شود.': 'رسانه فرستاده شد؛ زمان انقضای آن ۱۲ ساعت است.');
+  say(kind==='audio'?'صوت فرستاده شد؛ پس از دومین پخش کامل، دو دقیقه بعد حذف می‌شود.': 'رسانه فرستاده شد؛ زمان انقضای آن ۱۲ ساعت است.');
   await loadMessages();
  }
 
